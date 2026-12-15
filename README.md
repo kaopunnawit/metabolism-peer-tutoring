@@ -46,7 +46,7 @@ The problems come from the **past papers**, treated as one exam pool: **AC75–7
 - **`metabolism-part2-ac-based-learning.pdf`** (AC-based learning): A4 portrait. Cover with live QR codes, a Thai how-to note and real TOC page numbers; each concept on one page with empty numbered blanks and every lecture slide shown open (even those that give the blanks away), followed by its two-column quiz (no answers); answer key with Thai explanations, numbered blank answers, and Thai concept summaries at the back. Both decks show the PDF page of each card (*PDF p. N*).
 - **`metabolism-part2-tutor.pdf`** (Tutor guide, `node print.js --tutor`): cover with the video plan, a section intro page (Thai big picture, opening SAY, exam traps, the 80%), then every concept with its blanks filled in, Thai key points, SAY line and tutor notes, and its quiz with the answers, Thai bullets and SAY lines in place.
 - **Figures** are whole handout slides rendered at 2× (`tools/slides.py`), never crops: open them full size by clicking in the decks, or pinch-zoom in the PDFs (embedded at full pixel size). In the PDFs every slide stays at least 80 mm wide.
-- **Reset progress** (student deck bar): revealed blanks, answers and your place are kept in the browser; this button clears them all.
+- **Reset progress** (student deck bar): revealed blanks, answers and your place are kept in this browser only, so another browser or device starts empty; this button clears them all.
 
 ## Building
 
