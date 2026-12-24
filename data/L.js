@@ -63,7 +63,7 @@ CVS.add({
     { t: "c", id: "L-C3", title: "Lipoprotein Transport Pathways & Apolipoproteins", src: "Lipid slides p.20–27",
       html: CVS.fig("l-lipopro", "Exogenous (CM), endogenous (VLDL → IDL → LDL), and reverse (HDL) lipoprotein transport", "lipid", 22) },
     { t: "q", id: "L5", src: "AC76 · AC81", core: true, keep: true,
-      fig: CVS.fig("l-ac76xanthoma", "Photo of the lesion from the AC76 version of this question", "ac7579", 21),
+      fig: CVS.fig("l-ac76xanthoma", "Photo of the lesion from the AC76 version of this question", "ac7579", 21, "cap"),
       q: "Dysfunction of which structure causes xanthoma at Achilles tendon?",
       o: ["LDL receptor", "LPL", "MTP", "Apo C-II", "CPT-I"],
       a: 0,

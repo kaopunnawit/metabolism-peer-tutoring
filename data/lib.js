@@ -21,7 +21,7 @@ window.CVS = {
     ac80: 'ACtin80 (AC80)',
     ac81: 'ACetaldehyde81 (AC81)',
     ac82: 'ACetoacetate 82 Part II (AC82)',
-    ac7579: 'AC75–79 Metabolism recall (MDCU 75–79)'
+    ac7579: 'AC75–79 Metabolism recall'
   },
   /* One fact per line: a text line may carry sub-points written 'Head:\n- point\n- point'.
      It renders as the head followed by a nested list. Never join separate facts with ' · ' (node check.js rejects it). */

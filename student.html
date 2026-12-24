@@ -498,7 +498,8 @@ window.CVS = {
     case4: 'Case Discussion 4 (Urea Cycle &amp; B12)',
     ac80: 'ACtin80 (AC80)',
     ac81: 'ACetaldehyde81 (AC81)',
-    ac7579: 'AC75–79 Metabolism recall (MDCU 75–79)'
+    ac82: 'ACetoacetate 82 Part II (AC82)',
+    ac7579: 'AC75–79 Metabolism recall'
   },
   /* One fact per line: a text line may carry sub-points written 'Head:\n- point\n- point'.
      It renders as the head followed by a nested list. Never join separate facts with ' · ' (node check.js rejects it). */
@@ -564,6 +565,7 @@ CVS.dims = {
   "a-tmp": [1440, 811],
   "a-urea": [1440, 811],
   "a-ureareg": [1440, 811],
+  "c-ac82debranch": [651, 307],
   "c-atpyield": [1406, 1039],
   "c-cori": [1343, 1075],
   "c-epimer": [1416, 1055],
@@ -586,6 +588,7 @@ CVS.dims = {
   "e-meos": [1899, 1080],
   "e-methanol": [1872, 981],
   "e-pathways": [1920, 1080],
+  "f-ac79bitot": [569, 452],
   "f-ac80bitot": [1152, 373],
   "f-bitot": [1893, 947],
   "f-rpe65": [1498, 953],
@@ -599,6 +602,9 @@ CVS.dims = {
   "i-inhib": [1920, 1053],
   "i-nadph": [1920, 754],
   "i-yield": [1920, 990],
+  "l-ac76xanthoma": [602, 379],
+  "l-ac79fasttable": [678, 247],
+  "l-ac79xanthelasma": [527, 312],
   "l-aspirin": [1428, 1080],
   "l-choreg": [1424, 1080],
   "l-chosyn": [1427, 1080],
@@ -638,6 +644,11 @@ CVS.dims = {
   "o-gsd": [1104, 849],
   "o-otcd": [544, 352],
   "o-starv": [1847, 1080],
+  "w-ac79newborn": [468, 358],
+  "w-ac79tapeworm": [711, 415],
+  "w-ac82gum": [800, 601],
+  "w-ac82pyruvate": [819, 514],
+  "w-ac82smear": [803, 575],
   "w-b12abs": [1440, 1080],
   "w-b12met": [1440, 1080],
   "w-b12mma": [1440, 1080],
@@ -681,16 +692,16 @@ CVS.add({
       ],
       a: 0,
       ex: "Reversing A → B (i.e., B → A) has ΔG &gt; 0 (endergonic, non-spontaneous). Because ΔG is additive, coupling it with a sufficiently exergonic reaction (ΔG &lt; 0) makes net ΔG &lt; 0. Exothermic (ΔH &lt; 0) alone does not guarantee ΔG &lt; 0." },
-    { t: "q", id: "I10", src: "AC82 draft", core: false, keep: true,
-      q: "อยากให้ reaction spontaneous, entrophy = negative enthalpy = negative ต้องทำไง <span class=\"muted\">(To make a reaction with negative entropy ΔS &lt; 0 and negative enthalpy ΔH &lt; 0 spontaneous, what should be done?)</span>",
+    { t: "q", id: "I10", src: "AC82", core: false, keep: true,
+      q: "For a reaction, if the entropy and enthalpy are less than zero, what can be done to favor a spontaneous reaction?",
       o: [
-        "Decrease temperature",
         "Increase temperature",
-        "Couple with exothermic reaction",
-        "Couple with endothermic reaction",
-        "Increase the concentration"
+        "Decrease temperature",
+        "Couple with endergonic reaction",
+        "Couple with exogenous reaction",
+        "Increase substrate concentration"
       ],
-      a: 0,
+      a: 1,
       ex: "From ΔG = ΔH − TΔS, when both ΔH &lt; 0 and ΔS &lt; 0, the −TΔS term is positive. Decreasing temperature (T) reduces the opposing −TΔS term so ΔG becomes negative (spontaneous, Intro slide p.11)." },
 
     { t: "c", id: "I-C2", title: "Activated Carrier Molecules (ATP, NADH/NADPH, FADH₂, Acetyl-CoA)", src: "Intro slides p.14–24",
@@ -716,17 +727,6 @@ CVS.add({
       q: "The TCA cycle directly consumes O₂ as a substrate in the mitochondrial matrix to oxidize acetyl-CoA.",
       a: false,
       ex: "False. The TCA cycle does not directly use O₂, but O₂ is required downstream in the ETC to reoxidize NADH and FADH₂ back to NAD⁺ and FAD." },
-    { t: "q", id: "I11", src: "AC82 draft", core: true, keep: true,
-      q: "In glycolysis, which enzyme allows erythrocytes to regenerate NAD⁺ after it has been used to produce 3-phosphoglycerate?",
-      o: [
-        "Pyruvate kinase",
-        "Lactate dehydrogenase",
-        "Glyceraldehyde-3-phosphate dehydrogenase",
-        "Phosphoglycerate dehydrogenase",
-        "Malate dehydrogenase"
-      ],
-      a: 1,
-      ex: "Mature erythrocytes lack mitochondria and cannot regenerate NAD⁺ via the ETC. Lactate dehydrogenase (LDH) reduces pyruvate + NADH → lactate + NAD⁺, restoring NAD⁺ so GAPDH can keep running glycolysis." },
 
     { t: "c", id: "I-C4", title: "Electron Transport Chain & Chemiosmotic ATP Synthase", src: "Intro slides p.32–44",
       html: CVS.fig("i-etc", "ETC complexes I, III, and IV pumping H⁺ across the inner mitochondrial membrane", "intro", 37) +
@@ -818,10 +818,16 @@ CVS.add({
       a: 1,
       flag: "The AC80 recalled stem wrote 'over the past week' by mistake, while the intended question asked what HbA1c reflects (average blood sugar over the past 2–3 months, choice B).",
       ex: "HbA1c reflects average glycemia over the preceding 2–3 months due to the ~120-day erythrocyte lifespan." },
-    { t: "q", id: "C17", src: "AC82 draft", core: false, keep: true,
-      q: "glycosidic bond พบในไหน <span class=\"muted\">(Which of the following molecules contains glycosidic bonds?)</span>",
-      o: ["Hyaluronic acid", "Phosphatidylserine", "Insulin", "tRNA"],
-      a: 0,
+    { t: "q", id: "C17", src: "AC82 Part I", core: false, keep: true,
+      q: "Which of the following can glycosidic bonds be found?",
+      o: [
+        "Phosphatidylserine",
+        "Insulin",
+        "tRNA",
+        "Hyaluronic acid"
+      ],
+      a: 3,
+      flag: "Each tRNA nucleotide also has an N-glycosidic bond between its base and ribose. The keyed answer is the molecule whose building blocks are joined to each other by glycosidic bonds.",
       ex: "Hyaluronic acid (hyaluronate) is a glycosaminoglycan (carbohydrate heteropolysaccharide) whose alternating sugar units are joined by O-glycosidic bonds. Phosphatidylserine is a phospholipid (ester bonds), insulin is a peptide (peptide bonds), and tRNA is a polynucleotide (phosphodiester backbone)." },
 
     { t: "c", id: "C-C2", title: "Glycolysis Pathway & Reciprocal Regulation", src: "Carb slides p.30–34, 47",
@@ -877,9 +883,16 @@ CVS.add({
       o: ["80", "110", "560", "1410", "1440"],
       a: 1,
       ex: "Each G1P isomerizes to G6P without spending the hexokinase ATP → yields 3 net ATP in anaerobic glycolysis (30 × 3 = 90 ATP). Each free glucose (from α-1,6 debranching) spends 1 ATP at hexokinase → yields 2 net ATP (10 × 2 = 20 ATP). Total = 90 + 20 = 110 ATP. AC76/AC77 asked the muscle version (40 G1P + 4 glucose, all anaerobic): 40 × 3 + 4 × 2 = 128 ATP." },
-    { t: "q", id: "C18", src: "AC82 draft", core: true, keep: true,
-      q: "ตัดตรงกิ่ง glycogen (ลึกสุด)<br>มี defect ที่ glycogen debranching enzyme ถามพันธะที่ตัด <span class=\"muted\">(A defect in glycogen debranching enzyme impairs cleavage of which glycosidic bond at glycogen branch points?)</span>",
-      o: ["α-1,6", "α-1,4", "α-1,2", "β-1,4", "β-1,6"],
+    { t: "q", id: "C18", src: "AC82", core: true, keep: true,
+      q: "A defect in the glycogen debranching enzyme causes it to be unable to cleave off branches from glycogen. What bond is supposed to be cleaved by the enzyme as shown in the illustration?",
+      fig: CVS.fig("c-ac82debranch", "Illustration printed with the AC82 question", "ac82", 7),
+      o: [
+        "α-1,6",
+        "α-1,4",
+        "α-1,2",
+        "β-1,4",
+        "β-1,6"
+      ],
       a: 0,
       ex: "Glycogen phosphorylase cleaves linear α-1,4 linkages (yielding G1P), while the α-1,6-glucosidase activity of glycogen debranching enzyme cleaves the final α-1,6 branch-point linkage to release free glucose." },
 
@@ -958,14 +971,14 @@ CVS.add({
       ],
       a: 0,
       ex: "GLUT2 (Km ~15 mM) sits on hepatocytes, pancreatic β-cells, and renal tubules; GLUT4 (Km ~5 mM) translocates from intracellular vesicles to the membrane upon insulin signaling in skeletal muscle and adipocytes; GLUT1/GLUT3 have low Km (~1 mM) for basal uptake." },
-    { t: "q", id: "C19", src: "AC82 draft", core: true, keep: true,
-      q: "(อธิบายการขนส่งของ glucose ว่าเข้าพร้อมกับ sodium และเมื่อกลูโคสในเซลล์ลำไส้มากขึ้นเรื่อยๆ) Which process is used in the transportation of glucose through the basolateral membrane to the concentration gradient?",
+    { t: "q", id: "C19", src: "AC82 Part I", core: true, keep: true,
+      q: "Which process is used in the transport of glucose through the basolateral membrane down the concentration gradient?",
       o: [
         "Simple diffusion through cell membrane",
         "Primary active transport via GLUT-2",
         "Facilitated diffusion (uniport) via GLUT-2",
         "Primary active transport via SGLT-2",
-        "Receptor mediated"
+        "Receptor-mediated endocytosis"
       ],
       a: 2,
       ex: "Intestinal epithelial cells import glucose across the apical membrane via Na⁺-coupled secondary active transport (SGLT1), raising intracellular glucose; glucose then exits down its concentration gradient across the basolateral membrane into blood via facilitated diffusion (uniport) through GLUT2." }
@@ -1013,9 +1026,15 @@ CVS.add({
       ],
       a: 0,
       ex: "PEST sequences (Pro-Glu-Ser-Thr) and destabilizing N-terminal residues (Arg, Asp, Leu, Lys, Phe) mark proteins for rapid ubiquitin-proteasome degradation. (K48 is on ubiquitin itself, not the target protein; Met at N-terminus gives slow degradation.) AC75–78 asked the same with options Lys48, Lys63, Ala N-terminus, Met N-terminus and the PEST sequence, and keyed PEST." },
-    { t: "q", id: "A28", src: "AC82 draft", core: false, keep: true,
-      q: "การทำลาย polyubiquitin bind protein เกิดโดยเอนไซม์ใด <span class=\"muted\">(Degradation of a polyubiquitin-bound protein is carried out by which enzyme/complex?)</span>",
-      o: ["E1", "E2", "E3", "Proteasome", "Lysine 48"],
+    { t: "q", id: "A28", src: "AC82", core: false, keep: true,
+      q: "Which enzyme is responsible for degrading ubiquitinated proteins?",
+      o: [
+        "E1 ubiquitin ligase",
+        "E2 ubiquitin ligase",
+        "E3 ubiquitin ligase",
+        "Proteasome",
+        "Protease"
+      ],
       a: 3,
       ex: "E1, E2, and E3 sequentially tag the target protein with a Lys48-linked polyubiquitin chain, and the 26S proteasome actually degrades the polyubiquitinated protein into short peptides." },
 
@@ -1262,17 +1281,16 @@ CVS.add({
       a: 1,
       flag: "Note: PS82 key table column correctly says B, though its explanation text header had a typo ('ตอบ C: ADP to dADP'). ADP → dADP is option B.",
       ex: "Ribonucleotide reductase (rNDP reductase) reduces ribonucleoside diphosphates (rNDP: ADP, GDP, CDP, UDP) to dNDPs (e.g., ADP → dADP) using NADPH via thioredoxin. The same reaction was tested by AC75 (hydroxyurea blocks reduction of ribose to deoxyribose), AC77/AC78 (main route to dATP: ADP → dADP by rNDP reductase, then phosphorylation) and AC79 (an RNR inhibitor blocks formation of deoxyribose from ribose)." },
-    { t: "q", id: "N7", src: "AC80", core: true, keep: true,
-      q: "Which of the following enzymes is directly inhibited by methotrexate?",
+    { t: "q", id: "N7", src: "AC80 · AC82", core: true, keep: true,
+      q: "Which enzyme is directly inhibited by methotrexate?",
       o: [
+        "Thymidine reductase",
         "Thymidylate synthase",
-        "Thymidine kinase",
         "Dihydrofolate reductase",
-        "Methylenetetrahydrofolate reductase",
-        "Methionine synthase"
+        "Xanthine oxidase"
       ],
       a: 2,
-      ex: "Methotrexate is a folate analog that competitively inhibits dihydrofolate reductase (DHFR), blocking regeneration of THF needed for dTMP and purine synthesis. (5-FU → F-dUMP inhibits thymidylate synthase.)" },
+      ex: "Methotrexate is a folate analog that competitively inhibits dihydrofolate reductase (DHFR), blocking regeneration of THF needed for dTMP and purine synthesis. (5-FU → F-dUMP inhibits thymidylate synthase.) AC80 asked the same with thymidine kinase, methylenetetrahydrofolate reductase and methionine synthase among the distractors." },
 
     { t: "c", id: "N-C5", title: "Purine & Pyrimidine Degradation, Gout & Allopurinol", src: "Nucleotide slides p.57–62, 86–87, 91",
       html: CVS.fig("n-purdeg", "Purine degradation pathway to its poorly soluble final product", "nucl", 58) +
@@ -1340,17 +1358,17 @@ CVS.add({
       ],
       a: 0,
       ex: "Lecithin (DPPC) lowers alveolar surface tension; an amniotic fluid L/S ratio &gt; 2 signals adequate surfactant production (maternal dexamethasone accelerates maturation)." },
-    { t: "q", id: "L18", src: "AC82 draft", core: true, keep: true,
-      q: "In which process does Phosphatidylinositol play a critical role?",
+    { t: "q", id: "L18", src: "AC82", core: true, keep: true,
+      q: "What is the function of phosphatidylinositol?",
       o: [
-        "Signal induction",
-        "Energy storage in adipose tissue",
-        "Steroid precursor",
         "Lung surfactant",
-        "Membrane fluidity regulation"
+        "Cell signaling",
+        "Control of cell membrane fluidity",
+        "Synthesis of steroid hormones",
+        "Energy storage"
       ],
-      a: 0,
-      ex: "Phosphatidylinositol (PI) is phosphorylated to PIP₂, which PLC cleaves into IP₃ and DAG second messengers for intracellular cell signaling (Lipid slide p.7). DPPC is lung surfactant, TG stores energy in adipose, and cholesterol is the steroid precursor and fluidity regulator." },
+      a: 1,
+      ex: "Phosphatidylinositol (PI) is phosphorylated to PIP₂, which PLC cleaves into IP₃ and DAG second messengers for intracellular cell signaling (Lipid slide p.7). DPPC is lung surfactant, TG stores energy in adipose, and cholesterol is the steroid precursor and fluidity regulator. AC82 Part I asked the same idea as “In which process does phosphatidylinositol play a critical role?” (signal induction)." },
 
     { t: "c", id: "L-C2", title: "Cholesterol Synthesis, Esterification (ACAT vs LCAT) & Bile Acid Excretion", src: "Lipid slides p.12–18",
       html: CVS.fig("l-chosyn", "Cytosolic cholesterol synthesis from acetyl-CoA via HMG-CoA reductase", "lipid", 13) +
@@ -1385,6 +1403,7 @@ CVS.add({
     { t: "c", id: "L-C3", title: "Lipoprotein Transport Pathways & Apolipoproteins", src: "Lipid slides p.20–27",
       html: CVS.fig("l-lipopro", "Exogenous (CM), endogenous (VLDL → IDL → LDL), and reverse (HDL) lipoprotein transport", "lipid", 22) },
     { t: "q", id: "L5", src: "AC76 · AC81", core: true, keep: true,
+      fig: CVS.fig("l-ac76xanthoma", "Photo of the lesion from the AC76 version of this question", "ac7579", 21, "cap"),
       q: "Dysfunction of which structure causes xanthoma at Achilles tendon?",
       o: ["LDL receptor", "LPL", "MTP", "Apo C-II", "CPT-I"],
       a: 0,
@@ -1775,11 +1794,17 @@ CVS.add({
       a: 1,
       flag: "AC79 key marks E (Schilling test) for the same case. Water-soluble vit slides p.24–25 tie sore tongue, cheilosis and burning eyes to riboflavin (B2) deficiency, diagnosed by erythrocyte glutathione reductase; the Schilling test is for B12 absorption. Lecture answer: B.",
       ex: "Burning eyes (corneal neovascularization), sore smooth tongue (glossitis), and cracked lips/mouth corners (cheilosis, angular stomatitis) are classic riboflavin (B2) deficiency → confirmed by erythrocyte glutathione reductase activity (EGRA &gt; 1.2–1.3). AC76 asked which finding fits an alcoholic with burning eyes, cracked lips and an inflamed tongue (decreased glutathione reductase); AC77 asked the test for cheilosis and glossitis (glutathione reductase activity); AC79 asked the test for painful tongue and burning eyes with this same option list." },
-    { t: "q", id: "W5", src: "AC77 · AC78 · AC79 · AC80", core: true, keep: true,
-      q: "A patient with a past history of malnourishment and chronic alcoholism presents to the clinic with scaly skin dermatitis, watery diarrhea, and dementia. Which amino acid should be supplemented to this patient?",
-      o: ["Serine", "Proline", "Tryptophan", "Leucine", "Tyrosine"],
+    { t: "q", id: "W5", src: "AC77 · AC78 · AC79 · AC80 · AC82", core: true, keep: true,
+      q: "A 29-year-old man presents to the doctor's office with an inflamed mouth and tongue. His skin is abnormally rough, cracked and sensitive, suggesting inflammation. The patient also has watery stool. The patient also suffers from several neurological symptoms, including fatigue and memory loss. The doctor believes that the patient is suffering from a deficiency of a certain vitamin. What is the amino acid used for the synthesis of this vitamin?",
+      o: [
+        "Tyrosine",
+        "Phenylalanine",
+        "Tryptophan",
+        "Methionine",
+        "Cysteine"
+      ],
       a: 2,
-      ex: "Scaly photosensitive dermatitis, watery diarrhea, and dementia = the 3 Ds of pellagra (niacin/B3 deficiency). Niacin can be synthesized endogenously from tryptophan (60 mg Trp → 1 mg niacin, requiring B1, B2, B6). Note: excess leucine in maize inhibits conversion to NAD⁺. AC77, AC78 (twice) and AC79 asked pellagra-type cases (photosensitive rash, diarrhea, memory loss or hallucinations) and all keyed tryptophan." },
+      ex: "Dermatitis, watery diarrhea, and dementia = the 3 Ds of pellagra (niacin/B3 deficiency). Niacin can be synthesized endogenously from tryptophan (60 mg Trp → 1 mg niacin, requiring B1, B2, B6). Note: excess leucine in maize inhibits conversion to NAD⁺. AC80 asked which amino acid to supplement in a malnourished patient with alcoholism who has scaly dermatitis, watery diarrhea and dementia (distractors serine, proline, leucine, tyrosine). AC77, AC78 (twice) and AC79 asked pellagra-type cases (photosensitive rash, diarrhea, memory loss or hallucinations) and all keyed tryptophan." },
 
     { t: "c", id: "W-C4", title: "Pantothenic Acid (B5), Pyridoxine (B6) & Biotin (B7)", src: "Water-soluble vit slides p.38–52",
       html: "" },
@@ -1793,30 +1818,28 @@ CVS.add({
       q: "Biotin (B7) serves as a CO₂ carrier for acetyl-CoA carboxylase, pyruvate carboxylase, and propionyl-CoA carboxylase, and raw egg-white avidin binds biotin tightly to induce deficiency.",
       a: true,
       ex: "True. Meanwhile, B6 (PLP) is required for transamination (ALT/AST), ALA synthase (heme → sideroblastic anemia if low), and glutamate decarboxylase (GABA → seizures if low)." },
-    { t: "q", id: "W13", src: "AC82 draft", core: false, keep: true,
-      q: "acylCoA <span class=\"muted\">(Which water-soluble vitamin is an essential structural component of Coenzyme A / acyl-CoA?)</span>",
+    { t: "q", id: "W13", src: "AC82", core: false, keep: true,
+      q: "Which vitamin is a component of coenzyme A which has the function of transferring acyl groups?",
       o: [
-        "Vitamin B5 (pantothenic acid)",
-        "Vitamin B1 (thiamine)",
-        "Vitamin B2 (riboflavin)",
-        "Vitamin B6 (pyridoxine)",
-        "Vitamin B7 (biotin)"
+        "Thiamine pyrophosphate",
+        "Pyridoxal phosphate",
+        "Pantothenic acid",
+        "Riboflavin",
+        "Biotin"
       ],
-      a: 0,
-      flag: "AC82 draft only recalled the prompt keyword ('acylCoA' → key: B5); distractors B1/B2/B6/B7 were added for practice.",
+      a: 2,
       ex: "Pantothenic acid (vitamin B5) is required to build Coenzyme A (forming acetyl-CoA and fatty acyl-CoA) as well as acyl carrier protein (ACP)." },
-    { t: "q", id: "W14", src: "AC82 draft", core: true, keep: true,
-      q: "รูปชี้จาก Pyruvate ไป Lactate, Oxaloacetate, Acetyl CoA, … คนไข้กินไข่ขาว 12 ฟองบ่อย ขัด pathway ไหน <span class=\"muted\">(A patient frequently eats 12 raw egg whites; which pyruvate-conversion pathway is blocked?)</span>",
+    { t: "q", id: "W14", src: "AC82", core: true, keep: true,
+      q: "A man consumes raw egg whites daily. Which enzyme is most likely affected?",
+      fig: CVS.fig("w-ac82pyruvate", "Fates of pyruvate, each arrow labeled with its enzyme (A–E), from the AC82 paper", "ac82", 5),
       o: [
-        "Pyruvate → Oxaloacetate (pyruvate carboxylase)",
-        "Pyruvate → Lactate (lactate dehydrogenase)",
-        "Pyruvate → Acetyl-CoA (PDH complex)",
-        "Pyruvate → Alanine (ALT)",
-        "Pyruvate → Ethanol (pyruvate decarboxylase)"
+        "A",
+        "B",
+        "C",
+        "D"
       ],
-      a: 0,
-      flag: "AC82 draft recalled a pyruvate branch diagram with A–E arrows ('อันที่ชี้ไป OAA'); choices are written out as the named arrows.",
-      ex: "Raw egg whites contain avidin, which binds biotin (vitamin B7) tightly and blocks its absorption. Among pyruvate's fates, pyruvate → oxaloacetate (pyruvate carboxylase) is biotin-dependent (PDH uses B1/B2/B3/B5/lipoate, ALT uses B6, and LDH uses NADH)." },
+      a: 2,
+      ex: "Raw egg whites contain avidin, which binds biotin (vitamin B7) tightly and blocks its absorption. Among pyruvate's fates, pyruvate → oxaloacetate (pyruvate carboxylase, arrow C) is biotin-dependent (PDH uses B1/B2/B3/B5/lipoate, ALT uses B6, and LDH uses NADH). Arrow E is in the diagram, but no option E was recalled." },
 
     { t: "c", id: "W-C5", title: "Folate (B9) & Vitamin B12 Absorption and Biochemical Roles", src: "Water-soluble vit slides p.53–71",
       html: CVS.fig("w-folate", "Two-step reduction of B9 to active THF and its pharmacologic blocks", "vitw", 57) +
@@ -1852,18 +1875,18 @@ CVS.add({
       fig: CVS.fig("w-macro", "Peripheral blood smear from AC80 showing macrocytes and a hypersegmented neutrophil", "ac80", 15),
       flag: "AC80 only recalled the blood smear image ('ให้รูป macrocytic anemia มา; ไม่มีข้อมูลคำถามและตัวเลือก'). Turned into an image-reading Think & Explain item.",
       ans: "The smear shows macrocytic ovalocytes (MCV &gt; 100 fL) and a hypersegmented neutrophil (≥ 6 nuclear lobes) = megaloblastic anemia from impaired DNA synthesis (folate B9 or cobalamin B12 deficiency). Both elevate homocysteine and FIGLU; ONLY B12 deficiency elevates methylmalonic acid (MMA) and causes subacute combined degeneration / peripheral neuropathy." },
-    { t: "q", id: "W15", src: "AC78 · AC82 draft", core: true, keep: true,
-      q: "รูป megaloblastic anemia บอก homocysteine สูง methylmalonic ปกติ มีอาการ fatigue, dizziness และ palpitation <span class=\"muted\">(Megaloblastic anemia with HIGH homocysteine, NORMAL methylmalonic acid, fatigue, dizziness, and palpitation — which vitamin is deficient?)</span>",
+    { t: "q", id: "W15", src: "AC78 · AC82", core: true, keep: true,
+      q: "A woman presents with mouth sores and fatigue. Laboratory tests reveal hyperhomocysteinemia, a normal methylmalonic acid level, and a mean corpuscular volume (MCV) of 105.9 fL. A blood sample was also taken and examined under a microscope. What condition is this patient most likely suffering from?",
+      fig: CVS.fig("w-ac82smear", "Blood smear printed with the AC82 question", "ac82", 16),
       o: [
-        "Folate (vitamin B9)",
-        "Cobalamin (vitamin B12)",
-        "Pyridoxine (vitamin B6)",
-        "Thiamine (vitamin B1)",
-        "Ascorbic acid (vitamin C)"
+        "B12 deficiency",
+        "B9 deficiency",
+        "B6 deficiency",
+        "B2 deficiency",
+        "B1 deficiency"
       ],
-      a: 0,
-      flag: "Recall note (DRAFT KEY CONFLICT): The raw AC82 draft table wrote 'cobalamin' in the answer column, which contradicts the recalled lab ('methylmalonic ปกติ' = normal MMA). Per Water-soluble vit slides p.68–69, ONLY B12 deficiency elevates MMA (methylmalonyl-CoA mutase); megaloblastic anemia with HIGH homocysteine + NORMAL MMA is Folate (B9) deficiency. Distractors B6/B1/C were added since the draft only listed 'folate, cobalamin, …'.",
-      ex: "Both folate (B9) and cobalamin (B12) deficiencies cause megaloblastic anemia with high homocysteine, but ONLY B12 deficiency raises methylmalonic acid (MMA). Normal MMA + high homocysteine identifies Folate (B9) deficiency. AC78 asked the same lab picture (normal MMA, high homocysteine, MCV 105 fL) and keyed folic acid." },
+      a: 1,
+      ex: "Both folate (B9) and cobalamin (B12) deficiencies cause megaloblastic anemia with high homocysteine and hypersegmented neutrophils, but ONLY B12 deficiency raises methylmalonic acid (MMA). Normal MMA + high homocysteine identifies Folate (B9) deficiency (Water-soluble vit slide p.69). AC78 asked the same lab picture (normal MMA, high homocysteine, MCV 105 fL) and keyed folic acid." },
 
     { t: "c", id: "W-C7", title: "Vitamin C (Ascorbic Acid): Collagen Hydroxylation & Scurvy", src: "Water-soluble vit slides p.77–83",
       html: CVS.fig("w-scurvy", "Scorbutic gingivitis (swollen, bleeding gums) in Vitamin C deficiency", "vitw", 80) },
@@ -1877,17 +1900,18 @@ CVS.add({
       o: ["Ascorbic acid", "Thiamine", "Biotin", "Folate", "Cobalamin"],
       a: 0,
       ex: "Corkscrew/coiled hairs, hyperkeratosis/thickened skin, and gingival swelling/bleeding are classic collagen-synthesis defects in scurvy (ascorbic acid / vitamin C deficiency). AC76 described scorbutic gingivitis with hemorrhages at the nail bed and hair follicles and keyed ascorbic acid." },
-    { t: "q", id: "W16", src: "AC82 draft", core: true, keep: true,
-      q: "scurvy แล้วถามว่าขั้นตอนไหนผิดปกติ <span class=\"muted\">(In a patient with scurvy / vitamin C deficiency, which metabolic reaction is impaired?)</span>",
+    { t: "q", id: "W16", src: "AC82", core: true, keep: true,
+      q: "A vitamin deficiency causes the gum to take on the appearance below. Which reaction cannot take place due to the deficiency of this vitamin?",
+      fig: CVS.fig("w-ac82gum", "Photo printed with the AC82 question", "ac82", 9),
       o: [
-        "Propionyl-CoA → acetyl-CoA",
-        "Dopamine → adrenaline (via noradrenaline)",
-        "Homocysteine → cysteine",
-        "Pyruvate → oxaloacetate"
+        "Dopamine to norepinephrine",
+        "Homocysteine to cysteine",
+        "Homocysteine to methionine",
+        "Propionyl-CoA to acetyl-CoA",
+        "Glutamine to glutamate"
       ],
-      a: 1,
-      flag: "AC82 draft recalled choices 1–3 without filling an answer key; choice 4 was added for practice. Vitamin C (ascorbic acid) is a required hydrogen donor for dopamine β-monooxygenase in catecholamine synthesis (Dopamine → Noradrenaline → Adrenaline, boxed in red on Water-soluble vit slide p.78).",
-      ex: "In addition to proline/lysine hydroxylation in collagen, Vitamin C serves as a required reducing cofactor for dopamine β-monooxygenase (Dopamine → Noradrenaline → Adrenaline, Water-soluble vit slide p.78). Propionyl-CoA carboxylation needs biotin (B7), and homocysteine → cysteine needs B6 (PLP)." }
+      a: 0,
+      ex: "Swollen, bleeding gums are scurvy, a vitamin C deficiency (Water-soluble vit slide p.80). In addition to proline/lysine hydroxylation in collagen, vitamin C serves as a required reducing cofactor for dopamine β-monooxygenase (Dopamine → Noradrenaline, Water-soluble vit slide p.78). Homocysteine → cysteine needs B6 (PLP), homocysteine → methionine needs folate and B12, and propionyl-CoA carboxylation needs biotin (B7)." }
   ]
 });
 
@@ -1931,7 +1955,8 @@ CVS.add({
       html: CVS.fig("f-bitot", "Foamy keratinized conjunctival plaques from epithelial keratinization (lack of RA signaling)", "vitf", 17) },
     { t: "q", id: "F4", src: "AC78 · AC79 · AC80", core: true, keep: true,
       q: "A 35-year-old patient presents to the clinic with foamy patches developed in his conjunctiva. He was diagnosed with vitamin A deficiency. Which of the following should be supplemented as a treatment?",
-      fig: CVS.fig("f-ac80bitot", "Clinical photograph from AC80 showing bilateral foamy bulbar conjunctival patches (Bitot's spots)", "ac80", 17),
+      fig: CVS.fig("f-ac79bitot", "Photo from the AC79 version of this question", "ac7579", 61, "cap") +
+           CVS.fig("f-ac80bitot", "Clinical photograph from AC80 showing bilateral foamy bulbar conjunctival patches (Bitot's spots)", "ac80", 17),
       o: ["Retinol", "Retinal", "Retinoic acid", "Retinyl palmitate", "Beta carotene"],
       a: 2,
       flag: "Course-specific key: PS81 keyed C (Retinoic acid) following slides p.17 & 20, which attribute Bitot's spot / squamous metaplasia specifically to lack of RA signaling. Clinically, however, vitamin A deficiency is treated orally with retinol / retinyl palmitate because retinoic acid cannot be reduced back to retinal to protect vision.",
@@ -2063,18 +2088,18 @@ CVS.add({
       ],
       a: 3,
       ex: "Elevated VLCFAs (&gt; C22) indicate peroxisomal dysfunction (Zellweger syndrome). In addition to VLCFA β-oxidation (and plasmalogen synthesis), peroxisomes complete bile acid synthesis from cholesterol." },
-    { t: "q", id: "O12", src: "AC82 draft", core: true, keep: true,
+    { t: "q", id: "O12", src: "AC82 Part I", core: true, keep: true,
       q: "A 1-year-old infant presents with profound muscle weakness, seizures, and facial deformity, and laboratory testing reveals dangerously elevated very-long-chain fatty acids. Which organelle function is absent or found at low levels?",
       o: [
         "Mitochondria",
         "Peroxisome",
-        "Smooth endoplasmic reticulum",
+        "Endoplasmic reticulum",
         "Lysosome",
         "Nucleus"
       ],
       a: 1,
       ex: "Zellweger (cerebrohepatorenal) syndrome is caused by absent/defective peroxisomes: very-long-chain fatty acids (&gt; C22) cannot undergo initial peroxisomal β-oxidation and accumulate dangerously, causing profound hypotonia, seizures, and craniofacial dysmorphism." },
-    { t: "q", id: "O6", src: "AC80", core: false, keep: true,
+    { t: "q", id: "O6", src: "AC80", core: false, keep: true, noFig: true,
       q: "According to the figure, the affected individual has a condition caused by an enzyme deficiency. Which metabolic pathway could be inhibited?",
       o: [
         "Pyruvate to acetyl-CoA",
@@ -2291,12 +2316,18 @@ CVS.after("C-C7", [
     o: ["Galactokinase", "Galactose-1-phosphate uridyltransferase", "Phosphoglucomutase", "Hexokinase", "Phosphofructokinase 1"],
     a: 0,
     ex: "High galactose and galactitol with LOW galactose-1-P puts the block before galactose-1-P, at galactokinase (non-classical galactosemia). GALT deficiency (classical) would pile up galactose-1-P. In both, excess galactose is reduced by aldose reductase to galactitol → cataract (Carb slide p.61)." },
-  { id: "C42", src: "AC77 · AC79", core: false,
-    q: "Which of the following causes cataract in diabetes mellitus patients?",
-    o: ["Galactitol", "Sorbitol", "Fructose", "Galactose", "Glucose"],
-    a: 1,
-    flag: "AC77/AC79 key marks A and B (galactitol and sorbitol). Carb slide p.60 says sorbitol builds up in hyperglycemia and draws water into cells; Carb slide p.61 ties galactitol to galactosemia (galactokinase or GALT deficiency), not to diabetes. Lecture answer: B only.",
-    ex: "In diabetes, high glucose is reduced by aldose reductase to sorbitol, which is trapped in the lens, draws in water and causes osmotic cataract (Carb slide p.60). Galactitol causes cataract the same way, but in galactosemia (Carb slide p.61)." }
+  { id: "C42", src: "AC77 · AC79 · AC82", core: false, keep: true,
+    q: "A 60-year-old patient with type 2 diabetes mellitus presents with bilateral cataracts. What is the most likely cause?",
+    o: [
+      "Galactitol",
+      "Glucose-6-phosphate",
+      "Fructose-6-phosphate",
+      "Sorbitol",
+      "Galactose-6-phosphate"
+    ],
+    a: 3,
+    flag: "AC82 keys sorbitol only. The AC77/AC79 key marked both galactitol and sorbitol. Carb slide p.60 says sorbitol builds up in hyperglycemia and draws water into cells; Carb slide p.61 ties galactitol to galactosemia (galactokinase or GALT deficiency), not to diabetes.",
+    ex: "In diabetes, high glucose is reduced by aldose reductase to sorbitol, which is trapped in the lens, draws in water and causes osmotic cataract (Carb slide p.60). Galactitol causes cataract the same way, but in galactosemia (Carb slide p.61). AC77 and AC79 asked which substance causes cataract in diabetes, with fructose, galactose and glucose as the other choices." }
 ]);
 
 CVS.after("C-C8", [
@@ -2613,7 +2644,8 @@ CVS.after("L-C4", [
     a: 1,
     ex: "Familial hypercholesterolemia (LDL receptor defect, type IIa) is recognized by very high cholesterol/LDL with normal TG, a family history of early MI, and tendon xanthomas and corneal arcus at a young age (Lipid slides p.29, p.31). It is not sex-linked, so sex gives no clue." },
   { id: "L32", src: "AC77 · AC78 · AC79", core: false,
-    q: "A 60-year-old man came to the hospital with the appearance shown in the picture <span class=\"muted\">[photo: yellow plaques on both upper eyelids (xanthelasma)]</span>. The cholesterol profile (in mg/dL) provided is as follows: Total Cholesterol 300, LDL Cholesterol 200, HDL Cholesterol 60, Triglycerides 130, with other values within the normal range. Which of the following is likely to be abnormal and responsible for this cholesterol profile?",
+    q: "A 60-year-old man came to the hospital with the appearance shown in the picture. The cholesterol profile (in mg/dL) provided is as follows: Total Cholesterol 300, LDL Cholesterol 200, HDL Cholesterol 60, Triglycerides 130, with other values within the normal range. Which of the following is likely to be abnormal and responsible for this cholesterol profile?",
+    fig: CVS.fig("l-ac79xanthelasma", "Photo printed with the question", "ac7579", 24),
     o: ["Lipoprotein lipase", "Apolipoprotein A-II", "Apolipoprotein B-100", "Apolipoprotein C-II", "Apolipoprotein E"],
     a: 2,
     ex: "High LDL with normal TG plus xanthelasma means LDL is not being cleared through the LDL receptor. Apo B-100 is the ligand for the LDL receptor (Lipid slide p.21), so a defective Apo B-100 behaves like LDL receptor deficiency. LPL or Apo C-II defects would raise TG and chylomicrons instead (Lipid slide p.29). AC77 asked 'deficiency of which causes xanthoma?' and keyed Apo B-100." }
@@ -2673,7 +2705,8 @@ CVS.after("L-C7", [
 
 CVS.after("L-C8", [
   { id: "L42", src: "AC79", core: false,
-    q: "A person is suffering from a disease and can’t eat anything for 2 days. Explain the metabolic state of the liver in this person. <span class=\"muted\">(The original options were a table of fatty acid synthesis / ketone body synthesis / ketone body oxidation: + = active, 0 = inactive.)</span>",
+    q: "A person is suffering from a disease and can’t eat anything for 2 days. Explain the metabolic state of the liver in this person. <span class=\"muted\">(+ = active, 0 = inactive)</span>",
+    fig: CVS.fig("l-ac79fasttable", "Table of choices printed with the AC79 question", "ac7579", 27),
     o: ["FA synthesis +, KB synthesis +, KB oxidation 0", "FA synthesis 0, KB synthesis +, KB oxidation +", "FA synthesis 0, KB synthesis 0, KB oxidation +", "FA synthesis 0, KB synthesis +, KB oxidation 0", "FA synthesis +, KB synthesis 0, KB oxidation 0"],
     a: 3,
     ex: "After 2 days without food, liver fatty acid synthesis is off (glucagon/epinephrine inhibit ACC, Lipid slide p.49). The liver makes ketone bodies from β-oxidation acetyl-CoA (Lipid slide p.65) but cannot oxidize them because it lacks SCOT (Lipid slide p.64)." },
@@ -2911,12 +2944,14 @@ CVS.after("W-C4", [
 
 CVS.after("W-C5", [
   { id: "W26", src: "AC79", core: false,
-    q: "A neonatal baby is born with red lumps on lower back <span class=\"muted\">[photo: newborn with a sac-like swelling over the lower spine]</span>. Which vitamin may the mother lack?",
+    q: "A neonatal baby is born with red lumps on lower back. Which vitamin may the mother lack?",
+    fig: CVS.fig("w-ac79newborn", "Lower back of the newborn, cropped from the photo printed with the question", "ac7579", 62),
     o: ["Thiamine", "Niacin", "Folate", "Cobalamin", "Riboflavin"],
     a: 2,
     ex: "A swelling over the lower spine at birth is a neural tube defect (spina bifida/myelomeningocele). Folate deficiency in pregnancy causes abortion, prematurity, fetal malformation and neural tube defects (Water-soluble vit slide p.59)." },
   { id: "W27", src: "AC79", core: false,
-    q: "A patient who has been eating a lot of sushi lately comes to the doctor from general weakness and paleness of skin. She has an organism like this picture <span class=\"muted\">[photo: a long, flat, segmented worm (tapeworm)]</span> in her stool. Blood test reveals that she has macrocytic anemia. Which factors should be elevated in her blood test?",
+    q: "A patient who has been eating a lot of sushi lately comes to the doctor from general weakness and paleness of skin. She has an organism like this picture in her stool. Blood test reveals that she has macrocytic anemia. Which factors should be elevated in her blood test?",
+    fig: CVS.fig("w-ac79tapeworm", "Photo printed with the question", "ac7579", 62),
     o: ["Propionyl CoA", "Cystathionine", "Pyruvate", "Lactate", "Methylmalonic acid"],
     a: 4,
     ex: "Raw fish can carry the fish tapeworm (Diphyllobothrium latum), which uses up vitamin B12 in the gut (Water-soluble vit slides p.65, p.71). B12 deficiency blocks methylmalonyl-CoA mutase, so methylmalonic acid (MMA) rises; MMA separates B12 from folate deficiency (Water-soluble vit slide p.73)." }
@@ -2986,11 +3021,17 @@ CVS.after("O-C1", [
     o: ["Lipogenesis", "Glycogenesis", "Protein synthesis", "Glycogenolysis"],
     a: 3,
     ex: "Between meals, hepatic glycogenolysis (major) plus hepatic gluconeogenesis and adipose FFA release (minor) keep fuel supplied, driven by glucagon and epinephrine (Organ metab p.48). Lipogenesis, glycogenesis and protein synthesis are insulin-driven fed-state processes." },
-  { id: "O14", src: "AC78", core: false,
-    q: "A man has fasted for 4 days; still, his blood sugar level is normal. Which of the following mechanisms leads to the phenomenon?",
-    o: ["Glycogenolysis", "Gluconeogenesis", "Glycogenesis", "Ketogenesis", "Ketoacidosis"],
+  { id: "O14", src: "AC78 · AC82", core: false, keep: true,
+    q: "A 67-year-old woman fasts for 48 hours but her blood glucose level remains normal. What is the mechanism that maintains her blood glucose in the normal range?",
+    o: [
+      "Glycogenolysis",
+      "Gluconeogenesis",
+      "β-oxidation",
+      "Glycogenesis",
+      "Ketogenesis"
+    ],
     a: 1,
-    ex: "Glycogen reserves are depleted after about day 1, so by day 4 blood glucose is maintained by hepatic gluconeogenesis from lactate, alanine, glycerol and propionyl-CoA (Organ metab p.48), with renal gluconeogenesis added in later phases (Carb slide p.55). Ketogenesis spares glucose but does not make it." },
+    ex: "Glycogen reserves are depleted after about day 1, so by 48 hours blood glucose is maintained by hepatic gluconeogenesis from lactate, alanine, glycerol and propionyl-CoA (Organ metab p.48), with renal gluconeogenesis added in later phases (Carb slide p.55). Ketogenesis spares glucose but does not make it. AC78 asked the same about a man who had fasted for 4 days, with ketoacidosis among the distractors." },
   { id: "O15", src: "AC78", core: false,
     q: "In a fast strike, a protester had fasted for 2 weeks. After 2 weeks of starvation, Blood Urine Nitrogen (BUN) decreased. What was the cause of this?",
     o: ["Decrease in gluconeogenesis", "Decrease in lipolysis", "Decrease in glycolysis", "Decrease in ketogenesis", "Enhanced in glycogenolysis"],
@@ -3064,6 +3105,376 @@ CVS.after("O-C4", [
     o: ["PRPP synthase", "Xanthine oxidase", "Glucose 6-phosphatase", "PRPP amidotransferase", "Glucose 6-phosphate dehydrogenase"],
     a: 2,
     ex: "Von Gierke disease (G6Pase deficiency) raises uric acid (gout) along with lactate and TG (Organ metab p.53): trapped G6P feeds the PPP and purine synthesis, and lactate competes with urate for renal excretion. Xanthine oxidase deficiency would lower uric acid; PRPP synthase over-activity, not deficiency, causes gout." }
+]);
+
+/* AC82 items that no older question in the deck matches (ACetoacetate 82, Part II Metabolism): placed after the concept each tests by CVS.after. */
+
+CVS.after("I-C5", [
+  { id: "I15", src: "AC82", core: false, keep: true,
+    q: "A 6-year-old boy was exposed to a pesticide that impairs the function of complex IV. Which of the following is true?",
+    o: [
+      "There is increased pumping of H⁺ in complex I",
+      "There is more oxidative phosphorylation",
+      "There is increased mitochondrial use of O₂",
+      "There are increased concentrations of FAD and NAD⁺",
+      "The NAD⁺/NADH ratio decreases"
+    ],
+    a: 4,
+    ex: "Complex IV passes electrons to O₂ (Intro slide p.40). When it is blocked, the whole chain backs up: H⁺ pumping, O₂ use and ATP synthesis fall, and NADH and FADH₂ can no longer be oxidized to NAD⁺ and FAD, so the NAD⁺/NADH ratio falls." }
+]);
+
+CVS.after("I-C4", [
+  { id: "I16", src: "AC82", core: false, keep: true,
+    q: "During a myocardial infarction, local ischemia can occur, causing oxygen depletion. Which metabolic change could occur in an ischemic cardiac muscle cell?",
+    o: [
+      "Decreased glycolysis",
+      "Increased NADH/NAD⁺ ratio",
+      "Increased ETC activity",
+      "High pyruvate, low lactate",
+      "Increased aerobic respiration"
+    ],
+    a: 1,
+    ex: "O₂ is the final electron acceptor of the ETC (Intro slide p.35). Without it NADH is not oxidized and NADH/NAD⁺ rises. The cell relies on glycolysis and turns pyruvate into lactate (Intro slide p.27)." }
+]);
+
+CVS.after("I-C1", [
+  { id: "I17", src: "AC82", core: false, keep: true,
+    q: "A mutation occurs in the active site of an enzyme with glutamate being replaced by alanine, causing the enzyme to be unable to bind to its substrate. What type of bonding is most likely affected?",
+    o: [
+      "Disulfide bond",
+      "Ionic bond",
+      "Covalent bond",
+      "Hydrogen bond",
+      "Hydrophobic interactions"
+    ],
+    a: 1,
+    ex: "Glutamate has a negatively charged side chain (−COO⁻) that forms ionic bonds with positively charged groups on the substrate. Alanine is nonpolar and uncharged, so the ionic bond is lost." }
+]);
+
+CVS.after("C-C2", [
+  { id: "C45", src: "AC82", core: false, keep: true,
+    q: "Which of the following metabolites acts as an allosteric activator of PFK-1?",
+    o: [
+      "ATP",
+      "Citrate",
+      "Acetyl-CoA",
+      "Fructose-2,6-bisphosphate",
+      "Glucose-6-phosphate"
+    ],
+    a: 3,
+    ex: "Fructose-2,6-bisphosphate, made by PFK-2 when insulin is high, is the strongest allosteric activator of PFK-1 and also inhibits fructose 1,6-bisphosphatase. ATP and citrate signal enough energy and inhibit PFK-1; glucose-6-phosphate inhibits hexokinase." }
+]);
+
+CVS.after("C-C5", [
+  { id: "C46", src: "AC82", core: false, keep: true,
+    q: "A patient with type 1 diabetes mellitus has elevated glucagon levels. Which of the following statements is true about the states of the enzymes glycogen phosphorylase and glycogen synthase in the patient's hepatocytes?",
+    o: [
+      "Glycogen phosphorylase: phosphorylated, active<br>Glycogen synthase: phosphorylated, active",
+      "Glycogen phosphorylase: phosphorylated, active<br>Glycogen synthase: phosphorylated, inactive",
+      "Glycogen phosphorylase: dephosphorylated, inactive<br>Glycogen synthase: dephosphorylated, inactive",
+      "Glycogen phosphorylase: dephosphorylated, inactive<br>Glycogen synthase: dephosphorylated, active",
+      "Glycogen phosphorylase: phosphorylated, active<br>Glycogen synthase: dephosphorylated, inactive"
+    ],
+    a: 1,
+    ex: "Glucagon raises cAMP and activates protein kinase A, so both enzymes are phosphorylated. Phosphorylation has opposite effects: it activates glycogen phosphorylase and inactivates glycogen synthase (Carb slide p.54), so glycogen is broken down." }
+]);
+
+CVS.after("C-C6", [
+  { id: "C47", src: "AC82", core: false, keep: true,
+    q: "A patient presents with jaundice, hemolysis, and dark-colored urine. Hematological examination reveals Heinz bodies and bite cells. Which of the following is true?",
+    o: [
+      "There is decreased glucose-6-phosphate isomerase activity",
+      "The pathway that is primarily affected is glycolysis",
+      "There is increased reduction of glutathione",
+      "There is a defect in the production of NADPH in erythrocytes",
+      "There is increased glucose-6-phosphate dehydrogenase activity"
+    ],
+    a: 3,
+    ex: "Heinz bodies (denatured hemoglobin) and bite cells with hemolysis point to G6PD deficiency (Carb slide p.58). Without G6PD the pentose phosphate pathway makes too little NADPH, reduced glutathione is not regenerated, and oxidants damage the red cell (Carb slide p.57)." }
+]);
+
+CVS.after("A-C1", [
+  { id: "A54", src: "AC82", core: false, keep: true,
+    q: "Which amino acid is essential in children due to insufficient production by the urea cycle?",
+    o: [
+      "Arginine",
+      "Histidine",
+      "Cysteine",
+      "Glycine",
+      "Phenylalanine"
+    ],
+    a: 0,
+    ex: "The urea cycle is active in adults, so arginine is non-essential for them (Amino slide p.42). In children the cycle does not make enough arginine for growth, so it must come from the diet." }
+]);
+
+CVS.after("A-C2", [
+  { id: "A55", src: "AC82", core: false, keep: true,
+    q: "What enzyme synthesizes ammonia from amino acids?",
+    o: [
+      "Amino acid ammoniase",
+      "Transaminase",
+      "Glutamate dehydrogenase",
+      "Amino acid hydrolase",
+      "Ammonia synthase"
+    ],
+    a: 2,
+    ex: "Transaminases only move α-amino groups onto α-ketoglutarate to form glutamate. Liver glutamate dehydrogenase then removes the amino group from glutamate by oxidative deamination and releases ammonia (Amino slide p.35)." }
+]);
+
+CVS.after("N-C2", [
+  { id: "N22", src: "AC82", core: false, keep: true,
+    q: "A cell in a malignant tumor develops resistance against 6-mercaptopurine. A mutation in the gene encoding which enzyme resulted in this adaptation?",
+    o: [
+      "Hypoxanthine-guanine phosphoribosyltransferase",
+      "Adenosine deaminase",
+      "Adenosine phosphoribosyltransferase",
+      "Thymidylate synthase",
+      "Purine nucleotide phosphorylase"
+    ],
+    a: 0,
+    ex: "6-Mercaptopurine is a purine analog that works only after it is joined to PRPP to form 6-mercaptopurine ribonucleotide, which then inhibits de novo purine synthesis (Nucleotide slide p.77). The salvage enzyme HGPRT does this step, so a cell that loses HGPRT never activates the drug." }
+]);
+
+CVS.after("N-C4", [
+  { id: "N23", src: "AC82", core: false, keep: true,
+    q: "A 55-year-old man with colorectal cancer is treated with 5-fluorouracil. This drug inhibits thymidylate synthase, a key enzyme in nucleotide synthesis that uses 5,10-methylenetetrahydrofolate as a coenzyme. This inhibition impairs DNA synthesis and disrupts an amino-acid-related pathway. Which amino-acid-related pathway is directly disrupted by this inhibition?",
+    o: [
+      "Conversion of glycine to serine",
+      "Conversion of arginine to ornithine and urea",
+      "Conversion of glutamate to α-ketoglutarate",
+      "Hydroxylation of phenylalanine to tyrosine"
+    ],
+    a: 0,
+    flag: "The option is written as glycine → serine. The reaction is reversible, and the direction that makes 5,10-methylene-THF is serine → glycine. Either way, serine and glycine is the only pair here that shares this folate coenzyme with thymidylate synthase.",
+    ex: "Serine hydroxymethyltransferase interconverts serine and glycine and uses the same folate pair, THF and 5,10-methylene-THF, that thymidylate synthase uses. Arginase, glutamate dehydrogenase and phenylalanine hydroxylase do not use folate." }
+]);
+
+CVS.after("L-C4", [
+  { id: "L49", src: "AC82", core: false, keep: true,
+    q: "A child develops recurrent abdominal pain and pancreatitis. A plasma sample was taken and refrigerated. A creamy layer is observed. If LPL activity is normal, which apolipoprotein is defected?",
+    o: [
+      "Apo E",
+      "Apo B-48",
+      "Apo B-100",
+      "Apo C-II",
+      "Apo A-1"
+    ],
+    a: 3,
+    ex: "A creamy layer on standing plasma means chylomicrons (very high TG), as in WHO Type I hyperlipoproteinemia, caused by a defect of LPL or of its cofactor Apo C-II (Lipid slide p.29). LPL is normal here, so Apo C-II, the cofactor that activates LPL, is defective (Lipid slide p.21)." },
+  { id: "L50", src: "AC82", core: false, keep: true,
+    q: "What is the cause of familial hypercholesterolemia?",
+    o: [
+      "Apo C-II defect",
+      "LPL defect",
+      "MTP mutation",
+      "LDL receptor deficiency",
+      "Apo A defect"
+    ],
+    a: 3,
+    ex: "Familial hypercholesterolemia is caused by LDL receptor deficiency: LDL is not cleared from blood, and oxidized LDL fills foam cells in tendons and skin (Lipid slide p.31). LPL and Apo C-II defects raise triglyceride instead (Lipid slide p.29)." }
+]);
+
+CVS.after("L-C7", [
+  { id: "L51", src: "AC82", core: false, keep: true,
+    q: "What occurs when triglyceride levels are high during fasting?",
+    o: [
+      "Increased malonyl-CoA",
+      "Increased acetyl-CoA carboxylase activity",
+      "Increased β-oxidation",
+      "Increased glycolysis",
+      "Decreased CPT I activity"
+    ],
+    a: 2,
+    ex: "In fasting, glucagon and epinephrine activate HSL, stored TG is hydrolyzed and free fatty acids become fuel (Lipid slide p.39). ACC is off, so malonyl-CoA falls and stops inhibiting CPT I (Lipid slide p.52), and β-oxidation increases." },
+  { id: "L53", src: "AC82", core: false, keep: true,
+    q: "In MCAD deficiency, reduced ketone levels can be observed. What is the mechanism behind this?",
+    o: [
+      "Increased fatty acid synthesis which uses up acetyl-CoA from ketone bodies",
+      "Decreased acetyl-CoA production from decreased β-oxidation",
+      "Decreased ω-oxidation",
+      "Increased use of ketone bodies which exceeds production",
+      "Increased β-oxidation of ketone bodies"
+    ],
+    a: 1,
+    ex: "MCAD deficiency lowers β-oxidation of medium-chain fatty acids, so little acetyl-CoA is made for ketogenesis and the patient has hypoketotic hypoglycemia. The extra medium-chain fatty acids go to ω-oxidation, which increases (Lipid slide p.56)." }
+]);
+
+CVS.after("L-C9", [
+  { id: "L52", src: "AC82", core: false, keep: true,
+    q: "Which of the following is false about aspirin?",
+    o: [
+      "Is an irreversible inhibitor",
+      "Taking aspirin can cause damage to the kidneys",
+      "Can be used to decrease the risk of thrombosis",
+      "Inhibits phospholipase A2",
+      "A more potent inhibitor of COX-1 than COX-2"
+    ],
+    a: 3,
+    ex: "Aspirin irreversibly acetylates COX-1 and COX-2, which lowers platelet TXA₂ and the risk of thrombosis. Phospholipase A2 is inhibited by corticosteroids such as cortisol, not by aspirin (Lipid slide p.74)." }
+]);
+
+CVS.after("E-C4", [
+  { id: "E19", src: "AC82", core: false, keep: true,
+    q: "A 45-year-old man consumes a large amount of alcohol without eating. He develops hypoglycemia. What metabolic change is responsible?",
+    o: [
+      "Decreased lactate production",
+      "Increased URAT1 activity",
+      "Decreased hepatic gluconeogenesis",
+      "Increased allosteric activation of glycolysis",
+      "Increased NAD⁺/NADH ratio"
+    ],
+    a: 2,
+    ex: "Ethanol oxidation raises NADH/NAD⁺, which turns pyruvate into lactate and oxaloacetate into malate. Gluconeogenesis loses these substrates (Alcohol slide p.27), and without food the glycogen store is soon used up, so blood glucose falls." },
+  { id: "E20", src: "AC82", core: false, keep: true,
+    q: "A patient with a history of chronic alcoholism suffers from ketoacidosis. Which of the following is true about the metabolic state of this patient?",
+    o: [
+      "Increased NAD⁺/NADH ratio",
+      "β-hydroxybutyrate &gt; acetoacetate",
+      "Decreased NADH/NAD⁺ ratio",
+      "Acetoacetate &gt; β-hydroxybutyrate",
+      "Oxidation is favored over reduction in the cytosol"
+    ],
+    a: 1,
+    ex: "Ethanol raises NADH/NAD⁺, slows the TCA cycle and sends acetyl-CoA into ketone body synthesis. High NADH also reduces acetoacetate to β-hydroxybutyrate, so β-hydroxybutyrate predominates (Alcohol slide p.30)." }
+]);
+
+CVS.after("E-C3", [
+  { id: "E21", src: "AC82", core: false, keep: true,
+    q: "Which of the following is true after excessive consumption of alcohol?",
+    o: [
+      "Hepatic gluconeogenesis increases",
+      "CYP2E1 is induced",
+      "Alcohol is metabolized to formate",
+      "Hypouricemia",
+      "Increased NAD⁺/NADH ratio"
+    ],
+    a: 1,
+    ex: "Heavy drinking induces the microsomal ethanol oxidizing system (CYP2E1), whose activity rises 5- to 10-fold (Alcohol slide p.18). Gluconeogenesis and NAD⁺/NADH fall, uric acid rises, and formate comes from methanol, not ethanol." }
+]);
+
+CVS.after("M-C4", [
+  { id: "M22", src: "AC82", core: false, keep: true,
+    q: "A patient with anemia of inflammation has abnormal laboratory results. Which of the following is a correct description of what would be expected to appear in the patient's results?",
+    o: [
+      "Low ferritin, high serum Fe²⁺",
+      "High ferritin, low serum Fe²⁺",
+      "High transferrin saturation, low ferritin",
+      "Low serum Fe²⁺, high TIBC",
+      "Low ferritin, high TIBC"
+    ],
+    a: 1,
+    ex: "Inflammation raises hepcidin, which degrades ferroportin and blocks iron release into blood (Mineral slide p.55). Iron stays locked in cells: serum iron is low while ferritin (storage) is high. Low iron with high TIBC and low ferritin is iron deficiency instead (Mineral slide p.56)." }
+]);
+
+CVS.after("M-C3", [
+  { id: "M23", src: "AC82", core: false, keep: true,
+    q: "Which electrolyte is the most significant in determining the osmolarity of the extracellular environment?",
+    o: [
+      "Phosphate",
+      "Magnesium",
+      "Calcium",
+      "Sodium",
+      "Potassium"
+    ],
+    a: 3,
+    ex: "Na⁺ is the main cation of extracellular fluid and maintains osmotic equilibrium: plasma osmolarity = 2[Na⁺] + [glucose]/18 + [BUN]/2.8 (Mineral slide p.38). K⁺ is the main cation inside cells." }
+]);
+
+CVS.after("M-C2", [
+  { id: "M24", src: "AC82", core: false, keep: true,
+    q: "Which of the following can be found in chronic kidney disease?",
+    o: [
+      "High phosphorus, low calcitriol",
+      "High phosphorus, high calcitriol",
+      "High phosphorus, low PTH",
+      "Low phosphorus, high calcitriol",
+      "Low phosphorus, low PTH"
+    ],
+    a: 0,
+    ex: "In CKD the kidney excretes less phosphate, so phosphate rises. High phosphate induces FGF23, which lowers 1,25-(OH)₂D (calcitriol) and intestinal calcium absorption (Mineral slide p.29). Low calcium then raises PTH." }
+]);
+
+CVS.after("W-C6", [
+  { id: "W32", src: "AC82", core: false, keep: true,
+    q: "What vitamin deficiency causes elevated homocysteine and methylmalonic acid levels?",
+    o: [
+      "B2 deficiency",
+      "B6 deficiency",
+      "B7 deficiency",
+      "B9 deficiency",
+      "B12 deficiency"
+    ],
+    a: 4,
+    ex: "B12 is the coenzyme of methylmalonyl-CoA mutase, so its deficiency raises methylmalonic acid (Water-soluble vit slide p.69). It also works with folate in methionine synthase, so homocysteine rises. B9 deficiency raises homocysteine only." }
+]);
+
+CVS.after("W-C3", [
+  { id: "W33", src: "AC82", core: false, keep: true,
+    q: "The amino acid tryptophan is essential for the synthesis of a vitamin. What is the name of this vitamin?",
+    o: [
+      "Thiamine",
+      "Pyridoxine",
+      "Niacin",
+      "Riboflavin"
+    ],
+    a: 2,
+    ex: "Niacin (B3) can be made from the essential amino acid tryptophan, unlike other vitamins; the synthesis needs B1, B2 and B6 (Water-soluble vit slide p.29)." }
+]);
+
+CVS.after("F-C5", [
+  { id: "F14", src: "AC82", core: false, keep: true,
+    q: "An 80-year-old woman takes warfarin which has the effect of inhibiting the activity of vitamin K. By what mechanism does warfarin achieve this effect?",
+    o: [
+      "Inhibition of 1-alpha-hydroxylase",
+      "Inhibition of epoxide reductase",
+      "Inhibition of vitamin K-dependent carboxylase",
+      "Binding to vitamin K",
+      "Reduction of vitamin K"
+    ],
+    a: 1,
+    ex: "Warfarin inhibits vitamin K epoxide reductase, so oxidized vitamin K is not returned to its reduced form (Fat-soluble vit slide p.32). The carboxylase itself is not inhibited; it stops because its reduced vitamin K runs out." }
+]);
+
+CVS.after("F-C3", [
+  { id: "F15", src: "AC82", core: false, keep: true,
+    q: "A patient presents to the clinic with complaints of difficulty seeing at night and in low-light environments. He also complains of becoming sick more frequently than usual while also suffering from dry eyes that are irritable. Further examination reveals foamy patches on the surface of the white of the eye which are identified as Bitot's spots. Which of the following statements is true about the last symptom?",
+    o: [
+      "Caused by lack of retinoic acid causing squamous metaplasia",
+      "Caused by retinol deficiency resulting in pigment deficiency",
+      "Caused by hypervitaminosis due to a dangerous accumulation of fat-soluble vitamins",
+      "Can be treated by being exposed to sunlight more often",
+      "Causes increased moisture of the skin but decreased moisture of the eyes"
+    ],
+    a: 0,
+    ex: "Bitot's spots are foamy patches on the conjunctiva in vitamin A deficiency (Fat-soluble vit slide p.17). Retinoic acid signaling keeps the epithelium mucus-secreting; without it, cells turn into keratinized squamous epithelium, called squamous metaplasia (Fat-soluble vit slide p.15)." }
+]);
+
+CVS.after("O-C2", [
+  { id: "O27", src: "AC82", core: false, keep: true,
+    q: "An athlete swims 75 meters in approximately 60 seconds. What is the main source of energy in the muscles of this athlete?",
+    o: [
+      "Creatine phosphate",
+      "Gluconeogenesis",
+      "β-oxidation",
+      "Anaerobic glycolysis",
+      "Oxidative phosphorylation"
+    ],
+    a: 3,
+    ex: "Stored ATP and creatine phosphate cover only about the first 10 seconds of maximal effort. From then to about 1–2 minutes, muscle relies on anaerobic glycolysis of its glycogen; oxidative phosphorylation leads in longer exercise." }
+]);
+
+CVS.after("O-C4", [
+  { id: "O28", src: "AC82", core: false, keep: true,
+    q: "A child diagnosed with Von Gierke's suffers from hypoglycemia between meals. Which of the following dietary adjustments can be used to manage the condition?",
+    o: [
+      "Frequent corn starch feeding",
+      "Low-fructose diet only",
+      "High-protein diet",
+      "Fasting",
+      "High-ketone diet"
+    ],
+    a: 0,
+    ex: "Without glucose-6-phosphatase the liver cannot release glucose from glycogen or from gluconeogenesis. Cornstarch is digested slowly and supplies glucose from the gut between meals. A high-protein diet only feeds gluconeogenesis, which is blocked at the same step." }
 ]);
 
 /* Short concept cards: each card's body is written here as arrow chains and brief bullets.
@@ -3805,8 +4216,7 @@ window.THAI_Q = {
   "I7": ["<b>ตอบ A</b>: Uncoupler (DNP, FCCP, thermogenin) ทำลายความต่างศักย์โปรตอน (proton gradient) ระหว่าง intermembrane space กับ matrix", "ผลคือ ETC ยังเดินและใช้ O₂ มากขึ้น แต่ไม่เกิด chemiosmosis สร้าง ATP พลังงานจึงออกเป็นความร้อน"],
   "I8": ["<b>ตอบ E (ตามเฉลย PS81)</b>: Cyanide ยับยั้ง Complex IV ทำให้การส่ง 4 e⁻ ให้ O₂ เสียการควบคุม เกิดการสะสมของ ROS ทำลายเยื่อหุ้มเซลล์", "หมายเหตุ: ทางชีวเคมี ช้อยส์ A (O₂ consumption ลดลง) และ B (glycolysis เพิ่มชดเชย) ก็เกิดขึ้นจริงในพิษไซยาไนด์เช่นกัน"],
   "I9": ["Oligomycin อุดช่องโปรตอน F₀ ของ ATP synthase ทำให้สร้าง ATP ไม่ได้และกดการใช้ O₂ ตามไปด้วย (จนกว่าจะเติม uncoupler)", "<b>ช้อยส์อื่น</b>:\n- Rotenone บล็อก I\n- Antimycin A บล็อก III\n- DNP เป็น uncoupler"],
-  "I10": ["<b>ตอบ A (Decrease temperature)</b>: จาก ΔG = ΔH − TΔS เมื่อทั้ง ΔH &lt; 0 และ ΔS &lt; 0 พจน์ −TΔS จะเป็นบวก → ต้อง<b>ลดอุณหภูมิ (T)</b> เพื่อลดพจน์บวกให้ ΔG &lt; 0"],
-  "I11": ["<b>ตอบ B (Lactate dehydrogenase)</b>: เม็ดเลือดแดงไม่มีไมโทคอนเดรีย จึงต้องใช้ <b>LDH</b> เปลี่ยน pyruvate + NADH → lactate + NAD⁺ เพื่อคืน NAD⁺ ให้ GAPDH เดิน glycolysis ต่อได้"],
+  "I10": ["<b>ตอบ B (Decrease temperature)</b>: จาก ΔG = ΔH − TΔS เมื่อทั้ง ΔH &lt; 0 และ ΔS &lt; 0 พจน์ −TΔS จะเป็นบวก → ต้อง<b>ลดอุณหภูมิ (T)</b> เพื่อลดพจน์บวกให้ ΔG &lt; 0"],
 
   /* ---------- C ---------- */
   "C1": ["<b>ตอบ A</b>: D-Glucose และ D-Galactose มีสูตรโครงสร้างต่างกันแค่ตำแหน่งคาร์บอนเดียว (C-4) จึงเป็น C-4 epimer กัน", "Anomer ต่างที่ C-1 (α/β)", "Enantiomer คือภาพสะท้อนกระจก (D/L)"],
@@ -3825,8 +4235,8 @@ window.THAI_Q = {
   "C14": ["<b>ตอบ A</b>: นมแม่มีแลกโตส (กลูโคส + กาแลกโตส) ทารกที่ขาด GALT จึงมีอาการท้องเสียและพิษจาก galactose-1-P และ galactitol"],
   "C15": ["<b>ตอบ A</b>: Fructose ถูกเปลี่ยนเป็น F1P แล้วแตกเป็น DHAP + glyceraldehyde เข้า glycolysis <b>โดยข้าม PFK-1</b> (ด่านควบคุมหลัก)", "เมื่อกินฟรักโทสมากเกิน สารตัวกลางจึงท่วมเกิน aerobic respiration → เปลี่ยนเป็น lactate เกิด lactic acidosis"],
   "C16": ["GLUT2 (Km ~15 mM) อยู่ที่ตับ/β-cell ทำงานเด่นหลังมื้ออาหาร", "GLUT4 (Km ~5 mM) อยู่ที่กล้ามเนื้อและไขมัน ตอบสนองต่อ insulin"],
-  "C17": ["<b>ตอบ A (Hyaluronic acid)</b>: Hyaluronic acid เป็นคาร์โบไฮเดรตพอลิเมอร์ (GAG) ที่เชื่อมหน่วยน้ำตาลด้วย <b>glycosidic bond</b>", "<b>ช้อยส์อื่น</b>:\n- Phosphatidylserine = ester bond\n- Insulin = peptide bond\n- tRNA = phosphodiester backbone"],
-  "C18": ["<b>ตอบ A (α-1,6)</b>: Glycogen phosphorylase ตัดสายตรง α-1,4 ส่วน <b>glycogen debranching enzyme</b> ตัดพันธะตรงกิ่ง <b>α-1,6</b> เพื่อปล่อย free glucose"],
+  "C17": ["<b>ตอบ D (Hyaluronic acid)</b>: Hyaluronic acid เป็นคาร์โบไฮเดรตพอลิเมอร์ (GAG) ที่เชื่อมหน่วยน้ำตาลด้วย <b>glycosidic bond</b>", "<b>ช้อยส์อื่น</b>:\n- Phosphatidylserine = ester bond\n- Insulin = peptide bond\n- tRNA = phosphodiester backbone"],
+  "C18": ["<b>ตอบ A (α-1,6)</b>: ในรูปลูกศรชี้น้ำตาลตัวสุดท้ายที่<b>จุดแตกกิ่ง</b> ซึ่ง <b>debranching enzyme</b> ตัดพันธะ <b>α-1,6</b> ปล่อย free glucose", "สายตรงเป็น α-1,4 ตัดด้วย glycogen phosphorylase"],
   "C19": ["<b>ตอบ C (Facilitated diffusion via GLUT-2)</b>: กลูโคสเข้าฝั่ง apical ผ่าน SGLT1 ร่วมกับ Na⁺ จนในเซลล์สูง แล้วไหลออกฝั่ง basolateral ตามความเข้มข้นแบบ <b>facilitated diffusion (uniport) ผ่าน GLUT2</b>"],
 
   /* ---------- A ---------- */
@@ -3857,7 +4267,7 @@ window.THAI_Q = {
   "A25": ["<b>ตอบ B</b>: ขาดเม็ดสีเมลานินแต่สุขภาพและสมองปกติ ('otherwise healthy') = ผิวเผือก (albinism) จากการขาด <b>Tyrosinase</b>", "ถ้าขาด PAH จะมีอาการทางระบบประสาทของ PKU ร่วมด้วย"],
   "A26": ["<b>ตอบ C</b>: <b>Tyrosine</b> เป็นกรดอะมิโนตั้งต้นของ melanin (ผ่าน tyrosinase → L-DOPA → melanin)"],
   "A27": ["<b>ตอบ A</b>:\n- Creatine สร้างจาก Glycine + Arginine + Methionine\n- <b>Lysine</b> ไม่เกี่ยว (Lys + Met ใช้สร้าง carnitine)"],
-  "A28": ["<b>ตอบ D (Proteasome)</b>: E1, E2 และ E3 ทำหน้าที่ติดป้าย K48-polyubiquitin ส่วนตัวที่<b>ทำลาย</b>โปรตีนที่ติด polyubiquitin แล้วคือ <b>26S proteasome</b>"],
+  "A28": ["<b>ตอบ D (Proteasome)</b>: E1, E2 และ E3 ทำหน้าที่ติดป้าย K48-polyubiquitin ส่วนตัวที่<b>ทำลาย</b>โปรตีนที่ติด ubiquitin แล้วคือ <b>26S proteasome</b>"],
 
   /* ---------- N ---------- */
   "N1": ["<b>PRPP amidotransferase</b> คือ committed step ของ purine de novo: ถูกกระตุ้นแบบ feed-forward ด้วย PRPP และยับยั้งแบบ feedback ด้วย IMP, AMP, GMP"],
@@ -3866,7 +4276,7 @@ window.THAI_Q = {
   "N4": ["Purine nucleotide cycle ในกล้ามเนื้อเปลี่ยน aspartate → <b>fumarate</b> เติมเข้า TCA cycle", "ขาด AMP deaminase จึงอ่อนล้าและเป็นตะคริวหลังออกกำลัง"],
   "N5": ["กิน <b>oral uridine</b> เพื่อเปลี่ยนผ่าน uridine kinase เป็น UMP ข้ามด่าน UMP synthase ที่เสีย และได้ UTP กลับไปยับยั้ง CPS-II"],
   "N6": ["<b>ตอบ B</b>: <b>rNDP reductase</b> ใช้ NADPH เปลี่ยน rNDP เป็น dNDP เช่น <b>ADP → dADP</b>", "<b>ช้อยส์อื่น</b>:\n- dUMP→dTMP = TS\n- GDP→GTP = NDP kinase\n- AMP→IMP = AMP deaminase"],
-  "N7": ["<b>ตอบ C</b>: <b>Methotrexate</b> เป็น folate analog ที่ยับยั้ง <b>dihydrofolate reductase (DHFR)</b> โดยตรง ทำให้สร้าง THF ไม่ได้"],
+  "N7": ["<b>ตอบ C</b>: <b>Methotrexate</b> เป็น folate analog ที่ยับยั้ง <b>dihydrofolate reductase (DHFR)</b> โดยตรง ทำให้สร้าง THF ไม่ได้", "<b>ตัวหลอก</b>:\n- Thymidylate synthase = ยา 5-FU\n- Xanthine oxidase = ยา allopurinol"],
   "N8": ["<b>ตอบ B (NOT true)</b>: Allopurinol ยับยั้ง xanthine oxidase → hypoxanthine ↑ → กู้คืนทาง salvage มากขึ้นซึ่ง<b>กิน PRPP ไปใช้</b> ทำให้ <b>PRPP ลดลง</b> ไม่ใช่เพิ่มขึ้น", "A, C, D, E ล้วนเป็นผลจริงของ allopurinol"],
   "N9": ["<b>ตอบ C</b>: <b>β-Aminoisobutyrate</b> เป็นผลผลิตจากการสลาย Thymine (ซึ่งพบเฉพาะใน DNA) จึงใช้วัดอัตรา DNA turnover ได้", "β-Alanine มาจาก Uracil/Cytosine (พบใน RNA ด้วย)"],
   "N10": ["<b>ตอบ B</b>: ขาด <b>Adenosine deaminase (ADA)</b> → สะสม dATP สูงมาก → ปิดสวิตช์ rNDP reductase → lymphocyte แบ่งตัวไม่ได้ → SCID (ไร้ T &amp; B cells)"],
@@ -3890,7 +4300,7 @@ window.THAI_Q = {
   "L15": ["DM Type 1 ขาดอินซูลิน → HSL สลายไขมัน → ตับสร้าง ketone bodies พุ่ง → <b>DKA</b> (เลือดเป็นกรด, ketonuria, ลมหายใจกลิ่นผลไม้จาก acetone, หายใจ Kussmaul)"],
   "L16": ["<b>ตอบ A</b>: Aspirin ยับยั้ง COX (เพื่อลด TXA₂ กัน MI) ทำให้ arachidonic acid ถูกเบี่ยงไปเข้าทาง <b>leukotriene (5-LOX)</b> แทน → หลอดลมหดเกร็งคล้ายหอบหืด"],
   "L17": ["<b>ตอบ A</b>: เอนไซม์ที่เปลี่ยน arachidonic acid ไปสร้าง cysteinyl leukotrienes (LTC₄/D₄/E₄) จนหลอดลมหดตัวโดยตรงคือ <b>5-Lipoxygenase</b>"],
-  "L18": ["<b>ตอบ A (Signal induction)</b>: Phosphatidylinositol (PI) ถูกเติมฟอสเฟตเป็น PIP₂ แล้วแตกเป็น IP₃ และ DAG เพื่อทำหน้าที่ <b>cell signaling</b>", "<b>ช้อยส์อื่น</b>:\n- DPPC = lung surfactant\n- TG = energy storage\n- Cholesterol = steroid precursor / fluidity"],
+  "L18": ["<b>ตอบ B (Cell signaling)</b>: Phosphatidylinositol (PI) ถูกเติมฟอสเฟตเป็น PIP₂ แล้วแตกเป็น IP₃ และ DAG เพื่อทำหน้าที่ <b>cell signaling</b>", "<b>ช้อยส์อื่น</b>:\n- DPPC = lung surfactant\n- TG = energy storage\n- Cholesterol = steroid precursor / fluidity"],
 
   /* ---------- E ---------- */
   "E1": ["Units = 12% × 100 mL ÷ 1,000 = 1.2 units", "ร่างกายกำจัด BAC เฉลี่ย ~15 mg%/ชม. (~1 standard drink/ชม.)"],
@@ -3918,7 +4328,7 @@ window.THAI_Q = {
   "W2": ["<b>ตอบ C</b>: สับสน, ตากระตุก/ตาเหล่, ปลายประสาทเสื่อม และ mammillary body เสียหาย = Wernicke–Korsakoff จากขาด B1 → ตรวจ <b>Erythrocyte transketolase test</b>"],
   "W3": ["<b>True</b>:\n- Wet beriberi เด่นที่หัวใจล้มเหลวแบบ high-output + บวมกดบุ๋ม\n- Dry beriberi เด่นที่กล้ามเนื้อลีบ + ชา โดยไม่บวม"],
   "W4": ["<b>ตอบ B</b>: ตาแสบ ลิ้นอักเสบ ปากแตก (ปากนกกระจอก) = ขาด Riboflavin (B2) → ตรวจยืนยันด้วย <b>Erythrocyte glutathione reductase test</b>"],
-  "W5": ["<b>ตอบ C</b>: ผิวลอก ท้องเสีย สมองเสื่อม (3Ds) = Pellagra (ขาด B3/niacin) → เสริม <b>Tryptophan</b> ซึ่งเป็นกรดอะมิโนตั้งต้นสร้าง B3"],
+  "W5": ["<b>ตอบ C (Tryptophan)</b>: ผิวอักเสบ ท้องเสีย ความจำเสื่อม (3Ds) + ปากและลิ้นอักเสบ = <b>Pellagra</b> (ขาด B3/niacin)", "ร่างกายสร้าง niacin ได้จากกรดอะมิโน <b>Tryptophan</b>"],
   "W6": ["<b>ตอบ C</b>: กินยาวัณโรค (INH) แล้วแสบร้อนเท้า (peripheral neuropathy) เกิดจาก INH จับ pyridoxal → ต้องเสริม <b>Pyridoxine (B6)</b>"],
   "W7": ["<b>True</b>: Biotin พา CO₂ ให้ ACC, PC, PCC และถูก avidin ในไข่ขาวดิบจับแน่นจนขาดได้"],
   "W8": ["<b>ตอบ B (LEAST likely)</b>:\n- MCV 115 + hypersegmented PMN + ↑ Hcy + ↑ MMA = ขาด B12\n- B12 มีมากในเนื้อสัตว์ ดังนั้น <b>Meat eater</b> เสี่ยงน้อยที่สุด", "D. latum, bacterial overgrowth, gastric bypass และ pancreatitis ล้วนทำให้ดูดซึม B12 ไม่ได้"],
@@ -3926,10 +4336,10 @@ window.THAI_Q = {
   "W10": ["สเมียร์เลือดพบเม็ดเลือดแดงขนาดใหญ่ (macrocytes) และ <b>hypersegmented neutrophil</b> (≥6 lobes) = megaloblastic anemia (ขาด B9 หรือ B12)", "แยกกันด้วย MMA และอาการระบบประสาทซึ่งพบสูง/ผิดปกติเฉพาะใน B12 deficiency"],
   "W11": ["<b>ตอบ A</b>: ฟกช้ำง่าย เหงือกบวม จุดเลือดออกรอบรูขุมขน แผลไม่หาย (กลุ่มเสี่ยง: สูรา/บุหรี่/สูงอายุ) = Scurvy จากขาด <b>Ascorbic acid (Vit C)</b>"],
   "W12": ["<b>ตอบ A</b>: ขนหยิกงอ (coiled/corkscrew hair), ผิวหนา และเหงือกบวม เป็นความผิดปกติของคอลลาเจนจากขาด <b>Ascorbic acid (Vit C)</b>"],
-  "W13": ["<b>ตอบ A (Vitamin B5)</b>: Pantothenic acid (B5) เป็นองค์ประกอบโครงสร้างหลักของ <b>Coenzyme A (acyl-CoA / acetyl-CoA)</b> และ ACP"],
-  "W14": ["<b>ตอบ A (Pyruvate → Oxaloacetate)</b>: ไข่ขาวดิบมี <b>avidin</b> จับ <b>biotin (B7)</b> ทำให้ขาด B7 → บล็อก <b>pyruvate carboxylase</b> (Pyruvate → OAA)", "<b>ช้อยส์อื่น</b>:\n- PDH ใช้ B1/B2/B3/B5/lipoate\n- ALT ใช้ B6\n- LDH ใช้ NADH"],
-  "W15": ["<b>ตอบ A (Folate / B9)</b>: Megaloblastic anemia + homocysteine สูง แต่ <b>methylmalonic acid (MMA) ปกติ</b> = ขาด <b>Folate (B9)</b> ไม่ใช่ B12", "ดู Recall note: ตาราง AC82 draft พิมพ์เฉลยว่า cobalamin ซึ่งขัดกับผล MMA ปกติ (B12 ต้องทำให้ MMA สูงด้วย)"],
-  "W16": ["<b>ตอบ B (Dopamine → adrenaline)</b>: นอกจากไฮดรอกซิเลชันของคอลลาเจนแล้ว วิตามินซียังเป็น hydrogen donor ของ <b>dopamine β-monooxygenase</b> (Dopamine → Noradrenaline → Adrenaline, สไลด์หน้า 78)", "<b>ช้อยส์อื่น</b>:\n- Propionyl-CoA ใช้ B7/B12\n- Homocysteine → cysteine ใช้ B6\n- Pyruvate → OAA ใช้ B7"],
+  "W13": ["<b>ตอบ C (Pantothenic acid = B5)</b>: เป็นองค์ประกอบโครงสร้างหลักของ <b>Coenzyme A (acyl-CoA / acetyl-CoA)</b> และ ACP"],
+  "W14": ["<b>ตอบ C (Pyruvate → Oxaloacetate)</b>: ไข่ขาวดิบมี <b>avidin</b> จับ <b>biotin (B7)</b> ทำให้ขาด B7 → <b>pyruvate carboxylase</b> ทำงานไม่ได้", "<b>ลูกศรอื่นไม่ใช้ biotin</b>:\n- A (LDH) ใช้ NADH\n- B (PDH) ใช้ B1/B2/B3/B5/lipoate\n- D (pyruvate decarboxylase ของยีสต์) ใช้ B1\n- E (ALT) ใช้ B6"],
+  "W15": ["<b>ตอบ B (B9 / Folate deficiency)</b>: MCV สูง + นิวโทรฟิลมีหลายพู (hypersegmented) ในรูป = <b>megaloblastic anemia</b> (ขาด B9 หรือ B12)", "ตัวแยกคือ <b>MMA</b>:\n- MMA <b>ปกติ</b> = ขาด <b>B9</b>\n- MMA <b>สูง</b> = ขาด B12"],
+  "W16": ["<b>ตอบ A (Dopamine → norepinephrine)</b>: เหงือกบวม เลือดออก = <b>scurvy</b> (ขาดวิตามินซี) → <b>dopamine β-monooxygenase</b> ขาด hydrogen donor (สไลด์หน้า 78)", "<b>ช้อยส์อื่น</b>:\n- Homocysteine → cysteine ใช้ B6\n- Homocysteine → methionine ใช้ B9 + B12\n- Propionyl-CoA ใช้ B7/B12"],
 
   /* ---------- F ---------- */
   "F1": ["ผักใบเขียวไม่ก่อ steatorrhea", "Celiac, Cystic fibrosis, Cholestasis, Orlistat และ Mineral oil ล้วนทำให้ดูดซึมไขมันและวิตามิน A, D, E, K ไม่ได้"],
@@ -3954,7 +4364,7 @@ window.THAI_Q = {
   "O9": ["บล็อก OTC (ขั้น 2) → Carbamoyl-P คั่งรั่วเป็น <b>orotic acid สูงมาก</b>, NH₃ &amp; glutamine สูง, ส่วน citrulline &amp; BUN ต่ำลง"],
   "O10": ["Urine pH ต่ำจาก chronic acidosis ร่วมกับ hyperammonemia", "ป้องกันด้วยการจำกัดโปรตีนแต่ให้พลังงานพอ, เสริม Arg/citrulline และให้ยาจับไนโตรเจน (benzoate/phenylbutyrate)"],
   "O11": ["<b>Methyl-folate trap</b>:\n- MTHFR เปลี่ยน 5,10-CH₂-THF → 5-methyl-THF แบบผันกลับไม่ได้\n- เมื่อขาด B12 เอนไซม์ methionine synthase หยุด → โฟเลตที่กินจึงติดค้างเป็น 5-methyl-THF ทำให้ serum THF ยังต่ำ"],
-  "O12": ["<b>ตอบ B (Peroxisome)</b>: ทารกกล้ามเนื้ออ่อนแรง ชัก ใบหน้าผิดรูป + <b>VLCFA สูงมาก</b> = Zellweger syndrome จากความบกพร่องของ <b>Peroxisome</b> (ซึ่งทำหน้าที่ β-oxidation ของ VLCFA &gt; C22)"]
+  "O12": ["<b>ตอบ B (Peroxisome)</b>: ทารกกล้ามเนื้ออ่อนแรง ชัก ใบหน้าผิดรูป + <b>VLCFA สูงมาก</b> = Zellweger syndrome จากความบกพร่องของ <b>Peroxisome</b> (ซึ่งทำหน้าที่ β-oxidation ของ VLCFA &gt; C22)"],
 };
 /* AC75–79 past-paper items (data/past75.js) */
 Object.assign(window.THAI_Q, {
@@ -3982,9 +4392,12 @@ Object.assign(window.THAI_Q, {
   "C39": ["<b>ตอบ D (G6PD)</b>: ได้ primaquine แล้วซีด = <b>G6PD deficiency</b> (X-linked) → NADPH ไม่พอ → GSH ไม่พอ → RBC แตกจาก oxidant", "จริง ๆ primaquine ไม่ได้ยับยั้ง G6PD แต่เป็นตัว<b>กระตุ้น</b>ให้เม็ดเลือดแดงแตกในคนที่ขาด G6PD อยู่แล้ว"],
   "C40": ["<b>ตอบ B (Sorbitol)</b>: sorbitol → (sorbitol dehydrogenase) → <b>fructose</b> → ไปติดที่ aldolase B เหมือนกัน → ต้องเลี่ยง fructose, sucrose, sorbitol"],
   "C41": ["<b>ตอบ A</b>: galactose และ galactitol สูง แต่ <b>galactose-1-P ต่ำ</b> → บล็อกก่อนสร้าง Gal-1-P = <b>galactokinase</b>", "ถ้าขาด GALT จะได้ Gal-1-P <b>สูง</b>"],
-  "C42": ["<b>ตอบ B (Sorbitol)</b>: เบาหวาน → glucose สูง → aldose reductase → <b>sorbitol</b> คั่งในเลนส์ → ดึงน้ำ → cataract", "Galactitol ทำ cataract เช่นกันแต่ใน <b>galactosemia</b> ไม่ใช่เบาหวาน (เฉลยเดิมให้ A และ B)"],
+  "C42": ["<b>ตอบ D (Sorbitol)</b>: เบาหวาน → glucose สูง → aldose reductase → <b>sorbitol</b> คั่งในเลนส์ → ดึงน้ำ → cataract", "Galactitol ทำ cataract เช่นกันแต่ใน <b>galactosemia</b> ไม่ใช่เบาหวาน"],
   "C43": ["<b>ตอบ D (Muscle)</b>:\n- กล้ามเนื้อและ adipose ใช้ <b>GLUT4</b> ซึ่ง insulin ดึงขึ้นผิวเซลล์\n- สมอง (GLUT3), RBC (GLUT1), ตับ/ไต (GLUT2) ไม่ต้องพึ่ง insulin", "AC76 ถามเหมือนกันแต่เฉลย adipose tissue"],
   "C44": ["<b>ตอบ D</b>:\n- <b>GLUT2</b> ของตับมี <b>Km สูง</b> (15 mM) → จับกลูโคสได้ดีเฉพาะตอนน้ำตาลสูง\n- GLUT1 Km ต่ำ (1 mM) จับได้แม้น้ำตาลต่ำ → เนื้อเยื่ออื่นได้กลูโคสก่อน"],
+  "C45": ["<b>ตอบ D (Fructose-2,6-bisphosphate)</b>: สร้างจาก PFK-2 ตอน insulin สูง → <b>กระตุ้น PFK-1</b> แรงที่สุด และยับยั้ง FBPase-1 พร้อมกัน", "<b>ช้อยส์อื่น</b>:\n- ATP และ citrate = <b>ยับยั้ง</b> PFK-1 (พลังงานพอแล้ว)\n- G6P = ยับยั้ง hexokinase"],
+  "C46": ["<b>ตอบ B</b>: Glucagon → cAMP ↑ → PKA <b>เติมฟอสเฟตให้ทั้งสองเอนไซม์</b>", "ผลของ phosphorylation ตรงข้ามกัน:\n- Glycogen phosphorylase = <b>active</b> (สลาย glycogen)\n- Glycogen synthase = <b>inactive</b> (หยุดสร้าง)"],
+  "C47": ["<b>ตอบ D (สร้าง NADPH ใน RBC ไม่พอ)</b>: Heinz bodies + bite cells + hemolysis = <b>G6PD deficiency</b>", "ขาด G6PD → PPP ทำงานไม่ได้ → <b>NADPH ↓</b> → คืนรูป reduced GSH ไม่ได้ → Hb ตกตะกอนเป็น Heinz bodies"],
   "A29": ["<b>ตอบ D</b>: <b>Positive N balance</b> = ร่างกายกำลังสร้างโปรตีน: เด็ก ตั้งครรภ์ ฟื้นจากป่วย ฝึกสร้างกล้ามเนื้อ", "ผู้สูงอายุ ไข้สูง หลังผ่าตัดใหม่ ๆ = negative"],
   "A30": ["<b>ตอบ B</b>:\n- ผู้สูงอายุ = <b>negative N balance</b> (เสียโปรตีนมากกว่าได้รับ) แม้สุขภาพดี\n- ตั้งครรภ์ ทารก ฝึกยกน้ำหนัก ฟื้นจากผ่าตัด = positive"],
   "A31": ["<b>ตอบ C (Met, Thr, Val)</b>: essential = '<b>Try THis VIP MaLL</b>' (Trp Thr His Val Ile Phe Met Leu Lys)", "Pro, Ala, Tyr, Ser, Gly = non-essential", "Arg ผู้ใหญ่สร้างได้จาก urea cycle"],
@@ -4010,6 +4423,8 @@ Object.assign(window.THAI_Q, {
   "A51": ["<b>ตอบ A (Histamine)</b>: <b>Scombroid</b> = histamine fish poisoning: ปลามี histidine สูง → แบคทีเรีย decarboxylate → <b>histamine</b> → ผื่น คัน หน้าแดง ปวดศีรษะ"],
   "A52": ["<b>ตอบ E</b>: histidine → (histidine <b>decarboxylase</b>, PLP) → <b>histamine</b> = สารพิษใน scombroid"],
   "A53": ["<b>ตอบ C (Dopamine)</b>: SAM จาก Met ให้หมู่ methyl แก่ carnitine, creatine, epinephrine (NE → Epi) และ Met ให้ S แก่ cysteine", "dopamine มาจาก Tyr → DOPA → dopamine ไม่ต้องใช้ methyl"],
+  "A54": ["<b>ตอบ A (Arginine)</b>: ผู้ใหญ่สร้าง arginine ได้พอจาก <b>urea cycle</b> แต่เด็กกำลังโตสร้างได้ไม่พอ → ต้องได้จากอาหาร", "Histidine จำเป็นในเด็กเช่นกัน แต่<b>ไม่ได้มาจาก urea cycle</b>"],
+  "A55": ["<b>ตอบ C (Glutamate dehydrogenase)</b>: ถอดหมู่ NH₂ ออกจาก glutamate (oxidative deamination) ได้ <b>NH₄⁺ อิสระ</b>", "Transaminase แค่<b>ย้าย</b>หมู่ NH₂ ไปที่ glutamate ไม่ได้ปล่อยแอมโมเนีย"],
   "N12": ["<b>ตอบ A (Guanine)</b>:\n- Lesch-Nyhan = ขาด <b>HGPRT</b> ซึ่ง salvage <b>hypoxanthine และ guanine</b> + PRPP → IMP, GMP\n- adenine ใช้ APRT"],
   "N13": ["<b>ตอบ A (UMP synthase)</b>:\n- megaloblastic anemia + <b>orotate crystal</b> + B12/folate ปกติ = <b>hereditary orotic aciduria</b>\n- รักษาด้วย uridine"],
   "N14": ["<b>ตอบ A (Orotate)</b>: พัฒนาการช้า + megaloblastic anemia + ผลึกในปัสสาวะ + รักษาด้วย uridine = <b>orotic aciduria</b> (UMP synthase บกพร่อง)"],
@@ -4020,6 +4435,8 @@ Object.assign(window.THAI_Q, {
   "N19": ["<b>ตอบ A (NH₃)</b>:\n- สลาย pyrimidine ได้ <b>NH₃ + CO₂</b> ทุกตัว\n- uracil → β-alanine\n- thymine → β-aminoisobutyrate"],
   "N20": ["<b>ตอบ C และ E</b>: acyclovir = <b>guanosine (nucleoside) analog</b> → HSV thymidine kinase เติม P → acyclovir-TP <b>แข่งกับ dGTP ที่ viral DNA polymerase</b> + chain terminator", "เฉลยเดิมให้ E ข้อเดียว แต่สไลด์บอกชัดว่ายับยั้ง DNA polymerase"],
   "N21": ["<b>ตอบ B</b>: AZT = 3′-azido-3′-<b>deoxy</b>thymidine → <b>ไม่มี 3′-OH</b> → reverse transcriptase ต่อสายต่อไม่ได้ (chain termination)"],
+  "N22": ["<b>ตอบ A (HGPRT)</b>: 6-MP เป็น prodrug ต้องให้ <b>HGPRT</b> เติม PRPP เป็น 6-MP ribonucleotide ก่อนจึงออกฤทธิ์", "ยีน HGPRT กลายพันธุ์ → ยาไม่ถูกเปลี่ยนเป็นรูปที่ทำงาน → <b>เซลล์มะเร็งดื้อยา</b>"],
+  "N23": ["<b>ตอบ A (glycine ↔ serine)</b>: ใช้ <b>5,10-methylene-THF</b> ร่วมกับ thymidylate synthase → ยับยั้งตัวหนึ่ง folate cycle ก็รวนไปด้วย", "<b>ช้อยส์อื่นไม่ใช้ folate</b>:\n- Arginine → ornithine + urea = arginase\n- Glutamate → α-KG = GDH\n- Phe → Tyr ใช้ BH₄"],
   "L19": ["<b>ตอบ A (Cephalin)</b>:\n- lecithin = phosphatidyl<b>choline</b>\n- เปลี่ยนเป็น ethanolamine = phosphatidyl<b>ethanolamine</b> = <b>cephalin</b>"],
   "L20": ["<b>ตอบ D (Tay-Sachs)</b>: ขาด <b>hexosaminidase A</b> → <b>GM2 ganglioside</b> คั่ง → cherry-red spot, ไม่มีตับม้ามโต", "<b>ช้อยส์อื่น</b>:\n- Niemann-Pick = sphingomyelin\n- Gaucher = glucocerebroside\n- Zellweger = peroxisome"],
   "L21": ["<b>ตอบ C (Gaucher)</b>: ขาด <b>glucocerebrosidase</b> → glucocerebroside คั่ง → ตับม้ามโต, pancytopenia (ช้ำง่าย อ่อนเพลีย), bone crisis"],
@@ -4059,6 +4476,9 @@ Object.assign(window.THAI_Q, {
   "E16": ["<b>ตอบ E</b>: NADH สูงดัน <b>pyruvate → lactate</b> (lactic acidosis) และ OAA → malate → gluconeogenesis ขาดสารตั้งต้น"],
   "E17": ["<b>ตอบ A (Malic acid)</b>: NADH/NAD⁺ สูง → <b>OAA → malate</b> และ pyruvate → lactate → malate ↑ ส่วน OAA, pyruvate, glucose ↓"],
   "E18": ["<b>ตอบ B</b>:\n- methanol → (ADH) → <b>formaldehyde</b> → formic acid → acidosis, จอประสาทตาเสีย, ตาบอด\n- ให้ <b>fomepizole หรือ ethanol</b> เพื่อ<b>ยับยั้ง/แย่ง ADH</b>"],
+  "E19": ["<b>ตอบ C (gluconeogenesis ที่ตับลดลง)</b>: NADH สูงดัน pyruvate → lactate และ OAA → malate → <b>ขาดสารตั้งต้น</b>", "ไม่กินอาหารร่วมด้วย glycogen หมด → <b>hypoglycemia</b>", "NAD⁺/NADH <b>ลดลง</b> และ lactate <b>เพิ่มขึ้น</b> (ข้อ E และ A กลับด้าน)"],
+  "E20": ["<b>ตอบ B (β-hydroxybutyrate &gt; acetoacetate)</b>: <b>NADH สูง</b> จึงรีดิวซ์ acetoacetate → β-hydroxybutyrate", "ช้อยส์ A, C และ E พูดเรื่องเดียวกันคือ NADH ต่ำ ซึ่ง<b>ตรงข้าม</b>กับภาวะหลังดื่ม ethanol"],
+  "E21": ["<b>ตอบ B (CYP2E1 ถูก induce)</b>: ดื่มหนัก → <b>MEOS (CYP2E1)</b> ทำงานเพิ่มขึ้น 5–10 เท่า", "<b>ช้อยส์อื่นกลับด้าน</b>:\n- Gluconeogenesis และ NAD⁺/NADH <b>ลดลง</b>\n- กรดยูริก<b>สูงขึ้น</b>\n- Formate มาจาก <b>methanol</b>"],
   "M10": ["<b>ตอบ C</b>:\n- แร่ธาตุ = cofactor (Mg, Cu), คุมกรด-ด่างและน้ำ (Na, K, Cl), ประสาท-กล้ามเนื้อ, โครงสร้างกระดูกฟัน (Ca, P), Fe ใน heme\n- <b>ไม่ได้คุมไขมันในร่างกาย</b>"],
   "M11": ["<b>ตอบ B (Iron - Orange)</b>:\n- vitamin C ในส้มเป็น reducing agent ช่วยดูดซึม<b>เหล็ก</b>\n- ชา (polyphenol) ลดการดูดซึม Fe/Ca\n- Zn กับ Cu แย่งกันดูดซึม", "AC79: vitamin D + Ca", "AC76: black coffee + phosphate"],
   "M12": ["<b>ตอบ B</b>: PTH สูง → ไตสร้าง <b>calcitriol ↑</b> + ดูดกลับ Ca ↑ + กระดูกปล่อย Ca → <b>Ca²⁺ สูง</b> (hyperparathyroidism → hypercalcemia)"],
@@ -4071,6 +4491,9 @@ Object.assign(window.THAI_Q, {
   "M19": ["<b>ตอบ E</b>: <b>ATP7B</b> บกพร่อง (Wilson) → Cu ใส่ ceruloplasmin และขับทางน้ำดีไม่ได้ → Cu คั่งในตับ สมอง กระจกตา แต่ในเลือด <b>ceruloplasmin และ Cu ต่ำ</b>"],
   "M20": ["<b>ตอบ B</b>:\n- Wilson = Cu คั่งที่<b>ตับ</b> (ตับเสีย), <b>สมอง</b> (เสื่อม), <b>กระจกตา</b> (K-F ring)\n- ไม่มีอาการตะคริวกล้ามเนื้อ"],
   "M21": ["<b>ตอบ A (Zinc)</b>: Zn ใช้สร้าง <b>collagen</b> และเป็น cofactor ของเอนไซม์หลายตัว → ขาดแล้ว<b>แผลหายช้า</b> ผื่นผิวหนัง", "AC76 (wound healing) และ AC79 (skin rash) เฉลย zinc เช่นกัน"],
+  "M22": ["<b>ตอบ B (Ferritin สูง, serum Fe ต่ำ)</b>: การอักเสบ → <b>hepcidin ↑</b> → ทำลาย ferroportin → เหล็กถูกขังอยู่ในเซลล์", "แยกกับ <b>iron deficiency</b>: ferritin <b>ต่ำ</b> และ TIBC <b>สูง</b>"],
+  "M23": ["<b>ตอบ D (Sodium)</b>: Na⁺ เป็นไอออนบวกหลัก<b>นอกเซลล์</b> → Plasma osmolarity = <b>2[Na⁺]</b> + glucose/18 + BUN/2.8", "K⁺ เป็นไอออนบวกหลัก<b>ในเซลล์</b>"],
+  "M24": ["<b>ตอบ A (Phosphorus สูง, calcitriol ต่ำ)</b>: ไตขับฟอสเฟตไม่ได้ → ฟอสเฟตคั่ง → <b>FGF23 ↑</b> → <b>calcitriol ↓</b>", "Calcitriol ต่ำ → ดูดซึม Ca²⁺ ลดลง → <b>PTH สูงขึ้น</b> (ช้อยส์ C และ E จึงผิด)"],
   "W17": ["<b>ตอบ E</b>: เลือดออกใต้เล็บ/จุดเลือดออก → สงสัยขาด <b>vitamin C</b> → <b>ascorbic acid saturation test</b> (ให้ vit C เกิน แล้ววัดในปัสสาวะ ขับออกน้อย = ขาด)", "<b>ช้อยส์อื่น</b>:\n- Tryptophan load = B6\n- Glutathione reductase = B2\n- Histidine load = folate\n- Schilling = B12"],
   "W18": ["<b>ตอบ A (Pyruvic acid)</b>: TPP เป็น coenzyme ของ <b>PDH</b> → ขาด B1 → pyruvate ไป acetyl-CoA ไม่ได้ → <b>pyruvate + lactate ↑</b>"],
   "W19": ["<b>ตอบ A (Thiamine)</b>: <b>wet beriberi</b> = dilated cardiomyopathy, high-output heart failure, pitting edema, หอบ"],
@@ -4086,12 +4509,16 @@ Object.assign(window.THAI_Q, {
   "W29": ["<b>ตอบ B (Thymine)</b>: macrocytic + MMA ปกติ → ขาด <b>folate</b> → 5,10-methylene-THF ไม่พอ → <b>dUMP → dTMP</b> ไม่ได้ → thymine ↓"],
   "W30": ["<b>ตอบ D (Vitamin C)</b>: vit C เป็น cofactor ของ <b>proline/lysine hydroxylase</b> → hydroxyproline/hydroxylysine ต่ำ = <b>scurvy</b> (เด็ก: subperiosteal hemorrhage, scorbutic beads)"],
   "W31": ["<b>ตอบ A (Prolyl hydroxylase)</b>: แผลหายช้า เหงือกบวม เลือดออกรอบรูขน/ใต้เล็บ = <b>scurvy</b> → vit C ทำให้ Fe²⁺ ของ <b>prolyl/lysyl hydroxylase</b> คงรูป reduced", "AC79 เฉลย transketolase (เอนไซม์ของ B1) ไม่ถูก", "ในช้อยส์ AC79 ควรตอบ lysine hydroxylase"],
+  "W32": ["<b>ตอบ E (B12 deficiency)</b>: B12 ใช้ใน 2 ปฏิกิริยา จึงสูงทั้งสองตัว:\n- Methylmalonyl-CoA mutase → เสียแล้ว <b>MMA ↑</b>\n- Methionine synthase → เสียแล้ว <b>homocysteine ↑</b>", "ขาด B9 หรือ B6: homocysteine สูง แต่ <b>MMA ปกติ</b>"],
+  "W33": ["<b>ตอบ C (Niacin = B3)</b>: ร่างกายสร้างได้จาก <b>tryptophan</b> โดยใช้ B1, B2 และ B6 ช่วย (จึงเป็นตัวหลอกในช้อยส์)"],
   "F10": ["<b>ตอบ C (Retinol)</b>:\n- retinol → <b>11-cis-retinal</b> จับ opsin ในเซลล์รับแสง → สร้างกระแสประสาทการมองเห็น\n- ขาดแล้วตาบอดกลางคืน"],
   "F11": ["<b>ตอบ D (Retinoic acid)</b>: ขาด <b>RA signaling</b> → <b>squamous metaplasia</b> สร้าง keratin → เยื่อบุแข็งแห้ง: conjunctival xerosis, Bitot's spot, keratomalacia, follicular keratosis"],
   "F12": ["<b>ตอบ E (Vitamin K)</b>: ทารกแรกเกิดได้ <b>vitamin K shot</b> เพื่อป้องกัน <b>hemorrhagic disease of the newborn</b>"],
   "F13": ["<b>ตอบ A</b>:\n- ทารกเลือดออกง่าย = ขาด <b>vitamin K</b>\n- ส่วนหนึ่งของ vit K สร้างโดย<b>แบคทีเรียในลำไส้</b> ซึ่งทารกยังไม่มี", "AC77: กิน warfarin + antibiotics แล้วช้ำ → antibiotics ฆ่าแบคทีเรียที่สร้าง vit K (interrupted gut microflora)"],
+  "F14": ["<b>ตอบ B (ยับยั้ง epoxide reductase)</b>: vitamin K epoxide คืนรูปเป็น <b>reduced form (KH₂)</b> ไม่ได้ → clotting factors ไม่ถูก activate", "Carboxylase <b>ไม่ได้ถูกยับยั้งโดยตรง</b> แค่ขาด KH₂ มาใช้ (จุดหลอกช้อยส์ C)"],
+  "F15": ["<b>ตอบ A (ขาด retinoic acid → squamous metaplasia)</b>: Bitot's spot คือคราบ keratin ที่เยื่อบุตาขาวจากการขาดวิตามิน A", "แยกตามรูปของวิตามิน A:\n- <b>Retinoic acid</b> = คุมการพัฒนาเยื่อบุ → Bitot's spot, ตาแห้ง, ติดเชื้อง่าย\n- <b>Retinal</b> = การมองเห็น → ตาบอดกลางคืน"],
   "O13": ["<b>ตอบ D (Glycogenolysis)</b>:\n- ระหว่างมื้อ: <b>hepatic glycogenolysis</b> เป็นหลัก + gluconeogenesis และ FFA เล็กน้อย (glucagon, epinephrine)\n- ข้ออื่นเป็นของ fed state"],
-  "O14": ["<b>ตอบ B (Gluconeogenesis)</b>: glycogen หมดหลังวันแรก → วันที่ 4 น้ำตาลคงที่ได้จาก <b>gluconeogenesis</b> (lactate, alanine, glycerol, propionyl-CoA)"],
+  "O14": ["<b>ตอบ B (Gluconeogenesis)</b>: glycogen หมดหลังวันแรก → ที่ 48 ชั่วโมงน้ำตาลคงที่ได้จาก <b>gluconeogenesis</b> (lactate, alanine, glycerol, propionyl-CoA)", "Ketogenesis และ β-oxidation ช่วย<b>ประหยัด</b>กลูโคส แต่ไม่ได้<b>สร้าง</b>กลูโคส"],
   "O15": ["<b>ตอบ A</b>: หลังวันที่ 3 สมองใช้ <b>ketone</b> เป็นหลัก → ต้องการกลูโคสน้อยลง → <b>gluconeogenesis ↓</b> → สลายโปรตีนกล้ามเนื้อน้อยลง → urea/BUN ↓"],
   "O16": ["<b>ตอบ C (Triglyceride)</b>:\n- สะสมพลังงานระยะยาวเป็น <b>TG ใน adipocyte</b> (พอใช้เกือบเดือน)\n- glycogen พอใช้แค่ประมาณ 1 วัน"],
   "O17": ["<b>ตอบ A (Glycogenesis)</b>: ketogenic diet ≈ ภาวะอดอาหาร (insulin ต่ำ):\n- lipolysis, ketogenesis, ketolysis, gluconeogenesis ↑\n- ไม่มี carb ให้เก็บ → <b>ไม่เกิด glycogenesis</b>"],
@@ -4104,8 +4531,18 @@ Object.assign(window.THAI_Q, {
   "O24": ["<b>ตอบ B</b>: direct bilirubin สูง + อุจจาระสีซีด (clay) + ปัสสาวะสีชา = <b>bile duct obstruction</b> (cholestasis)", "lead, B6, UROD เป็นปัญหาการสร้าง heme"],
   "O25": ["<b>ตอบ A และ E</b>: <b>von Gierke</b> (ขาด G6Pase) → ตับปล่อยกลูโคสไม่ได้ → <b>fasting hypoglycemia</b> + <b>glycogen คั่งในตับ/ไต</b> (โครงสร้างปกติ) + lactate, TG, uric acid ↑", "เฉลยเดิมให้ E ข้อเดียว"],
   "O26": ["<b>ตอบ C (G6Pase)</b>:\n- von Gierke → <b>uric acid ↑</b> (gout) ร่วมกับ lactate และ TG สูง\n- xanthine oxidase บกพร่องจะทำให้ uric acid <b>ต่ำ</b>"],
+  "O27": ["<b>ตอบ D (Anaerobic glycolysis)</b>: ดูที่<b>เวลา</b> ไม่ใช่ระยะทาง → 60 วินาทีเกินช่วงของ creatine phosphate แล้ว", "ลำดับแหล่งพลังงานตามเวลา:\n- ~10 วินาทีแรก = ATP + <b>creatine phosphate</b>\n- ~10 วินาที ถึง 1–2 นาที = <b>anaerobic glycolysis</b>\n- นานกว่านั้น = <b>oxidative phosphorylation</b>"],
+  "O28": ["<b>ตอบ A (กินแป้งข้าวโพดบ่อย ๆ)</b>: ตับขาด <b>G6Pase</b> ปล่อยกลูโคสเองไม่ได้ → ต้องได้จากลำไส้<b>ต่อเนื่อง</b> ซึ่งแป้งข้าวโพดย่อยช้า", "<b>ช้อยส์หลอก</b>:\n- โปรตีนสูง = เข้า gluconeogenesis ซึ่งติดที่ G6Pase เหมือนกัน\n- งด fructose อย่างเดียว = ลด lactate แต่ไม่ช่วยน้ำตาลต่ำ"],
   "I14": ["<b>ตอบ E (ทุกข้อ)</b>: หลอดเลือดหัวใจอุดตัน → ขาด <b>O₂</b> (ตัวรับอิเล็กตรอนสุดท้ายของ ETC → H₂O) → oxidative phosphorylation ↓ และสร้างน้ำ ↓", "เซลล์หันไปใช้ <b>anaerobic glycolysis</b>:\n- pyruvate → <b>lactate ↑</b>\n- ได้แค่ 2 ATP/glucose จึงใช้กลูโคสมากขึ้น"],
-  "L48": ["<b>ตอบ C</b>: bile acid sequestrant จับ bile acid ในลำไส้ → ไม่ถูกดูดกลับ (enterohepatic) → ตับต้อง<b>ดึง cholesterol ไปสร้าง bile acid ใหม่</b> ผ่าน <b>7α-hydroxylase (CYP7A1)</b> → LDL receptor ↑ → LDL ในเลือดลด", "statin เท่านั้นที่ยับยั้ง HMG-CoA reductase", "AC79 ถามผลของยาและเฉลย 'stimulates 7α-hydroxylase'"]
+  "I15": ["<b>ตอบ E (NAD⁺/NADH ลดลง)</b>: Complex IV ส่งอิเล็กตรอนให้ O₂ → ถูกยับยั้งแล้ว ETC ติดทั้งสาย", "ผลที่ตามมา:\n- NADH ถูก oxidize กลับเป็น NAD⁺ ไม่ได้ → <b>NADH คั่ง</b>\n- ปั๊ม H⁺, ใช้ O₂ และสร้าง ATP <b>ลดลง</b>"],
+  "I16": ["<b>ตอบ B (NADH/NAD⁺ เพิ่มขึ้น)</b>: ไม่มี <b>O₂</b> มารับอิเล็กตรอน → ETC หยุด → NADH คั่ง", "เซลล์หันไปใช้ glycolysis มากขึ้น และเปลี่ยน pyruvate → <b>lactate</b> (lactate สูง ไม่ใช่ต่ำ)"],
+  "I17": ["<b>ตอบ B (Ionic bond)</b>: หมู่ข้างของ glutamate มีประจุลบ (−COO⁻) จับกับประจุบวกของ substrate ด้วย <b>ionic bond</b>", "เปลี่ยนเป็น alanine (ไม่มีขั้ว ไม่มีประจุ) → เสียแรงนี้ไป"],
+  "L48": ["<b>ตอบ C</b>: bile acid sequestrant จับ bile acid ในลำไส้ → ไม่ถูกดูดกลับ (enterohepatic) → ตับต้อง<b>ดึง cholesterol ไปสร้าง bile acid ใหม่</b> ผ่าน <b>7α-hydroxylase (CYP7A1)</b> → LDL receptor ↑ → LDL ในเลือดลด", "statin เท่านั้นที่ยับยั้ง HMG-CoA reductase", "AC79 ถามผลของยาและเฉลย 'stimulates 7α-hydroxylase'"],
+  "L49": ["<b>ตอบ D (Apo C-II)</b>: ชั้นครีมลอยบนพลาสมา = <b>chylomicron</b> คั่ง (TG สูงมาก → ปวดท้อง ตับอ่อนอักเสบ) = Type I", "สาเหตุมี 2 แบบ:\n- LPL บกพร่อง (ข้อนี้ LPL ปกติ จึงตัดออก)\n- <b>Apo C-II</b> ซึ่งเป็นตัวกระตุ้น LPL บกพร่อง"],
+  "L50": ["<b>ตอบ D (LDL receptor deficiency)</b>: เก็บ LDL ออกจากเลือดไม่ได้ → <b>LDL สูงมาก</b> → foam cell → xanthoma", "LPL / Apo C-II บกพร่อง = <b>TG</b> สูง ไม่ใช่ LDL"],
+  "L51": ["<b>ตอบ C (β-oxidation เพิ่มขึ้น)</b>: ช่วงอดอาหาร glucagon กระตุ้น HSL สลาย TG → <b>free fatty acid</b> เข้าไปถูกเผาผลาญ", "ACC หยุดทำงาน → <b>malonyl-CoA ↓</b> → เลิกเบรก CPT I → CPT I ทำงาน<b>มากขึ้น</b>"],
+  "L52": ["<b>ตอบ D (ข้อที่ผิด)</b>: ตัวที่ยับยั้ง <b>phospholipase A2</b> คือ <b>corticosteroid</b> (cortisol) ไม่ใช่ aspirin", "Aspirin ยับยั้ง <b>COX แบบ irreversible</b> (เติมหมู่ acetyl) → TXA₂ ↓ → เกล็ดเลือดเกาะกลุ่มน้อยลง"],
+  "L53": ["<b>ตอบ B (acetyl-CoA จาก β-oxidation ลดลง)</b>: Ketone body สร้างจาก <b>acetyl-CoA</b> → β-oxidation ติดที่ MCAD ก็ไม่มีวัตถุดิบ → <b>hypoketotic hypoglycemia</b>", "ω-oxidation <b>เพิ่มขึ้น</b> (dicarboxylic acid สูง) ไม่ใช่ลดลง"],
 });
 
 /* cover note (student deck start card and AC-based learning PDF cover): how to use it and what AI did */
@@ -4535,8 +4972,8 @@ window.THAI_EXPLAIN = {
   ]
 };
 
-/* Generated by tools/pdf-pages.js from metabolism-part2-ac-based-learning.pdf (131 pages). */
-window.PDF_PAGES = {"file":"metabolism-part2-ac-based-learning.pdf","total":131,"sec":{"I":2,"C":7,"A":21,"N":36,"L":45,"E":61,"M":67,"W":75,"F":86,"O":91},"card":{"I-C1":2,"I-C2":3,"I-C3":4,"I-C4":5,"I-C5":6,"C-C1":7,"C-C2":9,"C-C3":11,"C-C4":13,"C-C5":14,"C-C6":16,"C-C7":18,"C-C8":20,"A-C1":21,"A-C2":23,"A-C3":24,"A-C4":25,"A-C5":27,"A-C6":29,"A-C7":31,"A-C8":33,"A-C9":34,"N-C1":36,"N-C2":37,"N-C3":39,"N-C4":41,"N-C5":43,"N-C6":44,"L-C1":45,"L-C2":47,"L-C3":49,"L-C4":51,"L-C5":53,"L-C6":54,"L-C7":55,"L-C8":57,"L-C9":59,"E-C1":61,"E-C2":62,"E-C3":63,"E-C4":64,"E-C5":66,"M-C1":67,"M-C2":68,"M-C3":70,"M-C4":71,"M-C5":73,"M-C6":74,"W-C1":75,"W-C2":76,"W-C3":77,"W-C4":79,"W-C5":81,"W-C6":83,"W-C7":85,"F-C1":86,"F-C2":87,"F-C3":88,"F-C4":89,"F-C5":90,"O-C1":91,"O-C2":93,"O-C3":95,"O-C4":96,"O-C5":97,"O-C6":98,"I1":2,"I2":2,"I10":2,"I12":2,"I13":2,"I3":3,"I4":3,"I5":4,"I11":4,"I6":5,"I14":5,"I7":6,"I8":6,"I9":6,"C1":8,"C2":8,"C3":8,"C4":8,"C17":8,"C20":8,"C21":8,"C5":10,"C6":10,"C22":10,"C23":10,"C24":10,"C25":10,"C26":10,"C27":10,"C7":12,"C28":12,"C29":12,"C8":13,"C9":13,"C30":13,"C31":13,"C32":13,"C33":13,"C10":15,"C18":15,"C34":15,"C35":15,"C36":15,"C11":17,"C12":17,"C37":17,"C38":17,"C39":17,"C13":19,"C14":19,"C15":19,"C40":19,"C41":19,"C42":19,"C16":20,"C19":20,"C43":20,"C44":20,"A1":22,"A2":22,"A3":22,"A4":22,"A28":22,"A29":22,"A30":22,"A31":22,"A32":22,"A5":23,"A6":23,"A7":24,"A33":24,"A8":26,"A9":26,"A10":26,"A34":26,"A35":26,"A36":26,"A37":26,"A11":28,"A12":28,"A13":28,"A14":28,"A38":28,"A39":28,"A40":28,"A15":30,"A16":30,"A17":30,"A18":30,"A19":30,"A41":30,"A42":30,"A43":30,"A20":32,"A21":32,"A22":32,"A44":32,"A45":32,"A23":33,"A24":33,"A46":33,"A47":33,"A48":33,"A25":35,"A26":35,"A27":35,"A49":35,"A50":35,"A51":35,"A52":35,"A53":35,"N1":36,"N2":36,"N3":38,"N4":38,"N12":38,"N5":40,"N13":40,"N14":40,"N15":40,"N16":40,"N17":40,"N6":42,"N7":42,"N18":42,"N8":43,"N9":43,"N19":43,"N10":44,"N11":44,"N20":44,"N21":44,"L1":46,"L18":46,"L19":46,"L20":46,"L21":46,"L22":46,"L2":48,"L3":48,"L4":48,"L48":48,"L5":50,"L23":50,"L24":50,"L25":50,"L26":50,"L27":50,"L28":50,"L29":50,"L30":50,"L6":52,"L7":52,"L31":52,"L32":52,"L8":53,"L9":53,"L10":54,"L33":54,"L34":54,"L35":54,"L11":56,"L12":56,"L36":56,"L37":56,"L38":56,"L39":56,"L40":56,"L41":56,"L13":58,"L14":58,"L15":58,"L42":58,"L43":58,"L44":58,"L16":60,"L17":60,"L45":60,"L46":60,"L47":60,"E1":61,"E9":61,"E2":62,"E3":62,"E10":62,"E11":62,"E12":62,"E4":63,"E5":63,"E13":63,"E6":65,"E7":65,"E14":65,"E15":65,"E16":65,"E17":65,"E8":66,"E18":66,"M1":67,"M10":67,"M11":67,"M2":69,"M3":69,"M12":69,"M13":69,"M14":69,"M15":69,"M4":70,"M5":70,"M6":72,"M7":72,"M16":72,"M17":72,"M18":72,"M8":73,"M19":73,"M20":73,"M9":74,"M21":74,"W1":75,"W17":75,"W2":76,"W3":76,"W18":76,"W19":76,"W20":76,"W4":78,"W5":78,"W21":78,"W22":78,"W6":80,"W7":80,"W13":80,"W14":80,"W23":80,"W24":80,"W25":80,"W8":82,"W26":82,"W27":82,"W9":84,"W10":84,"W15":84,"W28":84,"W29":84,"W11":85,"W12":85,"W16":85,"W30":85,"W31":85,"F1":86,"F2":87,"F3":87,"F10":87,"F4":88,"F5":88,"F11":88,"F6":89,"F7":89,"F8":90,"F9":90,"F12":90,"F13":90,"O1":92,"O2":92,"O13":92,"O14":92,"O15":92,"O16":92,"O17":92,"O18":92,"O19":92,"O20":92,"O3":94,"O4":94,"O21":94,"O22":94,"O23":94,"O5":95,"O12":95,"O6":95,"O24":95,"O7":96,"O8":96,"O25":96,"O26":96,"O9":97,"O10":97,"O11":98}};
+/* Generated by tools/pdf-pages.js from metabolism-part2-ac-based-learning.pdf (136 pages). */
+window.PDF_PAGES = {"file":"metabolism-part2-ac-based-learning.pdf","total":136,"sec":{"I":2,"C":7,"A":21,"N":36,"L":45,"E":61,"M":67,"W":75,"F":88,"O":95},"card":{"I-C1":2,"I-C2":3,"I-C3":4,"I-C4":5,"I-C5":6,"C-C1":7,"C-C2":9,"C-C3":11,"C-C4":13,"C-C5":14,"C-C6":16,"C-C7":18,"C-C8":20,"A-C1":21,"A-C2":23,"A-C3":24,"A-C4":25,"A-C5":27,"A-C6":29,"A-C7":31,"A-C8":33,"A-C9":34,"N-C1":36,"N-C2":37,"N-C3":39,"N-C4":41,"N-C5":43,"N-C6":44,"L-C1":45,"L-C2":47,"L-C3":49,"L-C4":51,"L-C5":53,"L-C6":54,"L-C7":55,"L-C8":57,"L-C9":59,"E-C1":61,"E-C2":62,"E-C3":63,"E-C4":64,"E-C5":66,"M-C1":67,"M-C2":68,"M-C3":70,"M-C4":71,"M-C5":73,"M-C6":74,"W-C1":75,"W-C2":76,"W-C3":77,"W-C4":79,"W-C5":81,"W-C6":83,"W-C7":86,"F-C1":88,"F-C2":89,"F-C3":90,"F-C4":92,"F-C5":93,"O-C1":95,"O-C2":97,"O-C3":99,"O-C4":100,"O-C5":101,"O-C6":102,"I1":2,"I2":2,"I10":2,"I12":2,"I13":2,"I17":2,"I3":3,"I4":3,"I5":4,"I6":5,"I14":5,"I16":5,"I7":6,"I8":6,"I9":6,"I15":6,"C1":8,"C2":8,"C3":8,"C4":8,"C17":8,"C20":8,"C21":8,"C5":10,"C6":10,"C22":10,"C23":10,"C24":10,"C25":10,"C26":10,"C27":10,"C45":10,"C7":12,"C28":12,"C29":12,"C8":13,"C9":13,"C30":13,"C31":13,"C32":13,"C33":13,"C10":15,"C18":15,"C34":15,"C35":15,"C36":15,"C46":15,"C11":17,"C12":17,"C37":17,"C38":17,"C39":17,"C47":17,"C13":19,"C14":19,"C15":19,"C40":19,"C41":19,"C42":19,"C16":20,"C19":20,"C43":20,"C44":20,"A1":22,"A2":22,"A3":22,"A4":22,"A28":22,"A29":22,"A30":22,"A31":22,"A32":22,"A54":22,"A5":23,"A6":23,"A55":23,"A7":24,"A33":24,"A8":26,"A9":26,"A10":26,"A34":26,"A35":26,"A36":26,"A37":26,"A11":28,"A12":28,"A13":28,"A14":28,"A38":28,"A39":28,"A40":28,"A15":30,"A16":30,"A17":30,"A18":30,"A19":30,"A41":30,"A42":30,"A43":30,"A20":32,"A21":32,"A22":32,"A44":32,"A45":32,"A23":33,"A24":33,"A46":33,"A47":33,"A48":33,"A25":35,"A26":35,"A27":35,"A49":35,"A50":35,"A51":35,"A52":35,"A53":35,"N1":36,"N2":36,"N3":38,"N4":38,"N12":38,"N22":38,"N5":40,"N13":40,"N14":40,"N15":40,"N16":40,"N17":40,"N6":42,"N7":42,"N18":42,"N23":42,"N8":43,"N9":43,"N19":43,"N10":44,"N11":44,"N20":44,"N21":44,"L1":46,"L18":46,"L19":46,"L20":46,"L21":46,"L22":46,"L2":48,"L3":48,"L4":48,"L48":48,"L5":50,"L23":50,"L24":50,"L25":50,"L26":50,"L27":50,"L28":50,"L29":50,"L30":50,"L6":52,"L7":52,"L31":52,"L32":52,"L49":52,"L50":52,"L8":53,"L9":53,"L10":54,"L33":54,"L34":54,"L35":54,"L11":56,"L12":56,"L36":56,"L37":56,"L38":56,"L39":56,"L40":56,"L41":56,"L51":56,"L53":56,"L13":58,"L14":58,"L15":58,"L42":58,"L43":58,"L44":58,"L16":60,"L17":60,"L45":60,"L46":60,"L47":60,"L52":60,"E1":61,"E9":61,"E2":62,"E3":62,"E10":62,"E11":62,"E12":62,"E4":63,"E5":63,"E13":63,"E21":63,"E6":65,"E7":65,"E14":65,"E15":65,"E16":65,"E17":65,"E19":65,"E20":65,"E8":66,"E18":66,"M1":67,"M10":67,"M11":67,"M2":69,"M3":69,"M12":69,"M13":69,"M14":69,"M15":69,"M24":69,"M4":70,"M5":70,"M23":70,"M6":72,"M7":72,"M16":72,"M17":72,"M18":72,"M22":72,"M8":73,"M19":73,"M20":73,"M9":74,"M21":74,"W1":75,"W17":75,"W2":76,"W3":76,"W18":76,"W19":76,"W20":76,"W4":78,"W5":78,"W21":78,"W22":78,"W33":78,"W6":80,"W7":80,"W13":80,"W14":80,"W23":80,"W24":80,"W25":80,"W8":82,"W26":82,"W27":82,"W9":84,"W10":84,"W15":84,"W28":84,"W29":84,"W32":85,"W11":87,"W12":87,"W16":87,"W30":87,"W31":87,"F1":88,"F2":89,"F3":89,"F10":89,"F4":91,"F5":91,"F11":91,"F15":91,"F6":92,"F7":92,"F8":94,"F9":94,"F12":94,"F13":94,"F14":94,"O1":96,"O2":96,"O13":96,"O14":96,"O15":96,"O16":96,"O17":96,"O18":96,"O19":96,"O20":96,"O3":98,"O4":98,"O21":98,"O22":98,"O23":98,"O27":98,"O5":99,"O12":99,"O6":99,"O24":99,"O7":100,"O8":100,"O25":100,"O26":100,"O28":100,"O9":101,"O10":101,"O11":102}};
 
 /* Interactive metabolic flowcharts on concept cards.
    Placed via @flow:lipid (L-C4), @flow:anemia (W-C6), @flow:fuel (O-C1), @flow:urea (A-C4), @flow:etoh (E-C4).
