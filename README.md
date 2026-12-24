@@ -47,6 +47,7 @@ The problems come from the **past papers**, treated as one exam pool: **AC75–7
 - **`metabolism-part2-tutor.pdf`** (Tutor guide, `node print.js --tutor`): cover with the video plan, a section intro page (Thai big picture, opening SAY, exam traps, the 80%), then every concept with its blanks filled in, Thai key points, SAY line and tutor notes, and its quiz with the answers, Thai bullets and SAY lines in place.
 - **Figures** are whole handout slides rendered at 2× (`tools/slides.py`), never crops: open them full size by clicking in the decks, or pinch-zoom in the PDFs (embedded at full pixel size). In the PDFs every slide stays at least 80 mm wide.
 - **Exam pictures**: a question that came with a picture or a data table (AC76, AC79, AC80, AC82) shows the paper's own picture under its stem in both decks and both PDFs; `node check.js` fails when a stem names a picture and none is shown.
+- **Continue where you left off**: close the student deck and open it again to land on the card you were last on, in Present or Browse.
 - **Reset progress** (student deck bar): revealed blanks, answers and your place are kept in this browser only, so another browser or device starts empty; this button clears them all.
 
 ## Building
