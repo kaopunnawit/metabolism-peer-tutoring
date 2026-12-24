@@ -20,6 +20,7 @@ window.CVS = {
     case4: 'Case Discussion 4 (Urea Cycle &amp; B12)',
     ac80: 'ACtin80 (AC80)',
     ac81: 'ACetaldehyde81 (AC81)',
+    ac82: 'ACetoacetate 82 Part II (AC82)',
     ac7579: 'AC75–79 Metabolism recall (MDCU 75–79)'
   },
   /* One fact per line: a text line may carry sub-points written 'Head:\n- point\n- point'.

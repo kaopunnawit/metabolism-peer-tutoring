@@ -66,17 +66,16 @@ CVS.add({
       a: 1,
       flag: "Note: PS82 key table column correctly says B, though its explanation text header had a typo ('ตอบ C: ADP to dADP'). ADP → dADP is option B.",
       ex: "Ribonucleotide reductase (rNDP reductase) reduces ribonucleoside diphosphates (rNDP: ADP, GDP, CDP, UDP) to dNDPs (e.g., ADP → dADP) using NADPH via thioredoxin. The same reaction was tested by AC75 (hydroxyurea blocks reduction of ribose to deoxyribose), AC77/AC78 (main route to dATP: ADP → dADP by rNDP reductase, then phosphorylation) and AC79 (an RNR inhibitor blocks formation of deoxyribose from ribose)." },
-    { t: "q", id: "N7", src: "AC80", core: true, keep: true,
-      q: "Which of the following enzymes is directly inhibited by methotrexate?",
+    { t: "q", id: "N7", src: "AC80 · AC82", core: true, keep: true,
+      q: "Which enzyme is directly inhibited by methotrexate?",
       o: [
+        "Thymidine reductase",
         "Thymidylate synthase",
-        "Thymidine kinase",
         "Dihydrofolate reductase",
-        "Methylenetetrahydrofolate reductase",
-        "Methionine synthase"
+        "Xanthine oxidase"
       ],
       a: 2,
-      ex: "Methotrexate is a folate analog that competitively inhibits dihydrofolate reductase (DHFR), blocking regeneration of THF needed for dTMP and purine synthesis. (5-FU → F-dUMP inhibits thymidylate synthase.)" },
+      ex: "Methotrexate is a folate analog that competitively inhibits dihydrofolate reductase (DHFR), blocking regeneration of THF needed for dTMP and purine synthesis. (5-FU → F-dUMP inhibits thymidylate synthase.) AC80 asked the same with thymidine kinase, methylenetetrahydrofolate reductase and methionine synthase among the distractors." },
 
     { t: "c", id: "N-C5", title: "Purine & Pyrimidine Degradation, Gout & Allopurinol", src: "Nucleotide slides p.57–62, 86–87, 91",
       html: CVS.fig("n-purdeg", "Purine degradation pathway to its poorly soluble final product", "nucl", 58) +

@@ -39,9 +39,15 @@ CVS.add({
       ],
       a: 0,
       ex: "PEST sequences (Pro-Glu-Ser-Thr) and destabilizing N-terminal residues (Arg, Asp, Leu, Lys, Phe) mark proteins for rapid ubiquitin-proteasome degradation. (K48 is on ubiquitin itself, not the target protein; Met at N-terminus gives slow degradation.) AC75–78 asked the same with options Lys48, Lys63, Ala N-terminus, Met N-terminus and the PEST sequence, and keyed PEST." },
-    { t: "q", id: "A28", src: "AC82 draft", core: false, keep: true,
-      q: "การทำลาย polyubiquitin bind protein เกิดโดยเอนไซม์ใด <span class=\"muted\">(Degradation of a polyubiquitin-bound protein is carried out by which enzyme/complex?)</span>",
-      o: ["E1", "E2", "E3", "Proteasome", "Lysine 48"],
+    { t: "q", id: "A28", src: "AC82", core: false, keep: true,
+      q: "Which enzyme is responsible for degrading ubiquitinated proteins?",
+      o: [
+        "E1 ubiquitin ligase",
+        "E2 ubiquitin ligase",
+        "E3 ubiquitin ligase",
+        "Proteasome",
+        "Protease"
+      ],
       a: 3,
       ex: "E1, E2, and E3 sequentially tag the target protein with a Lys48-linked polyubiquitin chain, and the 26S proteasome actually degrades the polyubiquitinated protein into short peptides." },
 

@@ -38,7 +38,8 @@ CVS.add({
       html: CVS.fig("f-bitot", "Foamy keratinized conjunctival plaques from epithelial keratinization (lack of RA signaling)", "vitf", 17) },
     { t: "q", id: "F4", src: "AC78 · AC79 · AC80", core: true, keep: true,
       q: "A 35-year-old patient presents to the clinic with foamy patches developed in his conjunctiva. He was diagnosed with vitamin A deficiency. Which of the following should be supplemented as a treatment?",
-      fig: CVS.fig("f-ac80bitot", "Clinical photograph from AC80 showing bilateral foamy bulbar conjunctival patches (Bitot's spots)", "ac80", 17),
+      fig: CVS.fig("f-ac79bitot", "Photo from the AC79 version of this question", "ac7579", 61) +
+           CVS.fig("f-ac80bitot", "Clinical photograph from AC80 showing bilateral foamy bulbar conjunctival patches (Bitot's spots)", "ac80", 17),
       o: ["Retinol", "Retinal", "Retinoic acid", "Retinyl palmitate", "Beta carotene"],
       a: 2,
       flag: "Course-specific key: PS81 keyed C (Retinoic acid) following slides p.17 & 20, which attribute Bitot's spot / squamous metaplasia specifically to lack of RA signaling. Clinically, however, vitamin A deficiency is treated orally with retinol / retinyl palmitate because retinoic acid cannot be reduced back to retinal to protect vision.",
