@@ -36,10 +36,16 @@ CVS.add({
       a: 1,
       flag: "The AC80 recalled stem wrote 'over the past week' by mistake, while the intended question asked what HbA1c reflects (average blood sugar over the past 2–3 months, choice B).",
       ex: "HbA1c reflects average glycemia over the preceding 2–3 months due to the ~120-day erythrocyte lifespan." },
-    { t: "q", id: "C17", src: "AC82 draft", core: false, keep: true,
-      q: "glycosidic bond พบในไหน <span class=\"muted\">(Which of the following molecules contains glycosidic bonds?)</span>",
-      o: ["Hyaluronic acid", "Phosphatidylserine", "Insulin", "tRNA"],
-      a: 0,
+    { t: "q", id: "C17", src: "AC82 Part I", core: false, keep: true,
+      q: "Which of the following can glycosidic bonds be found?",
+      o: [
+        "Phosphatidylserine",
+        "Insulin",
+        "tRNA",
+        "Hyaluronic acid"
+      ],
+      a: 3,
+      flag: "Each tRNA nucleotide also has an N-glycosidic bond between its base and ribose. The keyed answer is the molecule whose building blocks are joined to each other by glycosidic bonds.",
       ex: "Hyaluronic acid (hyaluronate) is a glycosaminoglycan (carbohydrate heteropolysaccharide) whose alternating sugar units are joined by O-glycosidic bonds. Phosphatidylserine is a phospholipid (ester bonds), insulin is a peptide (peptide bonds), and tRNA is a polynucleotide (phosphodiester backbone)." },
 
     { t: "c", id: "C-C2", title: "Glycolysis Pathway & Reciprocal Regulation", src: "Carb slides p.30–34, 47",
@@ -95,9 +101,16 @@ CVS.add({
       o: ["80", "110", "560", "1410", "1440"],
       a: 1,
       ex: "Each G1P isomerizes to G6P without spending the hexokinase ATP → yields 3 net ATP in anaerobic glycolysis (30 × 3 = 90 ATP). Each free glucose (from α-1,6 debranching) spends 1 ATP at hexokinase → yields 2 net ATP (10 × 2 = 20 ATP). Total = 90 + 20 = 110 ATP. AC76/AC77 asked the muscle version (40 G1P + 4 glucose, all anaerobic): 40 × 3 + 4 × 2 = 128 ATP." },
-    { t: "q", id: "C18", src: "AC82 draft", core: true, keep: true,
-      q: "ตัดตรงกิ่ง glycogen (ลึกสุด)<br>มี defect ที่ glycogen debranching enzyme ถามพันธะที่ตัด <span class=\"muted\">(A defect in glycogen debranching enzyme impairs cleavage of which glycosidic bond at glycogen branch points?)</span>",
-      o: ["α-1,6", "α-1,4", "α-1,2", "β-1,4", "β-1,6"],
+    { t: "q", id: "C18", src: "AC82", core: true, keep: true,
+      q: "A defect in the glycogen debranching enzyme causes it to be unable to cleave off branches from glycogen. What bond is supposed to be cleaved by the enzyme as shown in the illustration?",
+      fig: CVS.fig("c-ac82debranch", "Illustration printed with the AC82 question", "ac82", 7),
+      o: [
+        "α-1,6",
+        "α-1,4",
+        "α-1,2",
+        "β-1,4",
+        "β-1,6"
+      ],
       a: 0,
       ex: "Glycogen phosphorylase cleaves linear α-1,4 linkages (yielding G1P), while the α-1,6-glucosidase activity of glycogen debranching enzyme cleaves the final α-1,6 branch-point linkage to release free glucose." },
 
@@ -176,14 +189,14 @@ CVS.add({
       ],
       a: 0,
       ex: "GLUT2 (Km ~15 mM) sits on hepatocytes, pancreatic β-cells, and renal tubules; GLUT4 (Km ~5 mM) translocates from intracellular vesicles to the membrane upon insulin signaling in skeletal muscle and adipocytes; GLUT1/GLUT3 have low Km (~1 mM) for basal uptake." },
-    { t: "q", id: "C19", src: "AC82 draft", core: true, keep: true,
-      q: "(อธิบายการขนส่งของ glucose ว่าเข้าพร้อมกับ sodium และเมื่อกลูโคสในเซลล์ลำไส้มากขึ้นเรื่อยๆ) Which process is used in the transportation of glucose through the basolateral membrane to the concentration gradient?",
+    { t: "q", id: "C19", src: "AC82 Part I", core: true, keep: true,
+      q: "Which process is used in the transport of glucose through the basolateral membrane down the concentration gradient?",
       o: [
         "Simple diffusion through cell membrane",
         "Primary active transport via GLUT-2",
         "Facilitated diffusion (uniport) via GLUT-2",
         "Primary active transport via SGLT-2",
-        "Receptor mediated"
+        "Receptor-mediated endocytosis"
       ],
       a: 2,
       ex: "Intestinal epithelial cells import glucose across the apical membrane via Na⁺-coupled secondary active transport (SGLT1), raising intracellular glucose; glucose then exits down its concentration gradient across the basolateral membrane into blood via facilitated diffusion (uniport) through GLUT2." }

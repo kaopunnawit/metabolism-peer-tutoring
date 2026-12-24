@@ -154,12 +154,18 @@ CVS.after("C-C7", [
     o: ["Galactokinase", "Galactose-1-phosphate uridyltransferase", "Phosphoglucomutase", "Hexokinase", "Phosphofructokinase 1"],
     a: 0,
     ex: "High galactose and galactitol with LOW galactose-1-P puts the block before galactose-1-P, at galactokinase (non-classical galactosemia). GALT deficiency (classical) would pile up galactose-1-P. In both, excess galactose is reduced by aldose reductase to galactitol → cataract (Carb slide p.61)." },
-  { id: "C42", src: "AC77 · AC79", core: false,
-    q: "Which of the following causes cataract in diabetes mellitus patients?",
-    o: ["Galactitol", "Sorbitol", "Fructose", "Galactose", "Glucose"],
-    a: 1,
-    flag: "AC77/AC79 key marks A and B (galactitol and sorbitol). Carb slide p.60 says sorbitol builds up in hyperglycemia and draws water into cells; Carb slide p.61 ties galactitol to galactosemia (galactokinase or GALT deficiency), not to diabetes. Lecture answer: B only.",
-    ex: "In diabetes, high glucose is reduced by aldose reductase to sorbitol, which is trapped in the lens, draws in water and causes osmotic cataract (Carb slide p.60). Galactitol causes cataract the same way, but in galactosemia (Carb slide p.61)." }
+  { id: "C42", src: "AC77 · AC79 · AC82", core: false, keep: true,
+    q: "A 60-year-old patient with type 2 diabetes mellitus presents with bilateral cataracts. What is the most likely cause?",
+    o: [
+      "Galactitol",
+      "Glucose-6-phosphate",
+      "Fructose-6-phosphate",
+      "Sorbitol",
+      "Galactose-6-phosphate"
+    ],
+    a: 3,
+    flag: "AC82 keys sorbitol only. The AC77/AC79 key marked both galactitol and sorbitol. Carb slide p.60 says sorbitol builds up in hyperglycemia and draws water into cells; Carb slide p.61 ties galactitol to galactosemia (galactokinase or GALT deficiency), not to diabetes.",
+    ex: "In diabetes, high glucose is reduced by aldose reductase to sorbitol, which is trapped in the lens, draws in water and causes osmotic cataract (Carb slide p.60). Galactitol causes cataract the same way, but in galactosemia (Carb slide p.61). AC77 and AC79 asked which substance causes cataract in diabetes, with fructose, galactose and glucose as the other choices." }
 ]);
 
 CVS.after("C-C8", [
@@ -476,7 +482,8 @@ CVS.after("L-C4", [
     a: 1,
     ex: "Familial hypercholesterolemia (LDL receptor defect, type IIa) is recognized by very high cholesterol/LDL with normal TG, a family history of early MI, and tendon xanthomas and corneal arcus at a young age (Lipid slides p.29, p.31). It is not sex-linked, so sex gives no clue." },
   { id: "L32", src: "AC77 · AC78 · AC79", core: false,
-    q: "A 60-year-old man came to the hospital with the appearance shown in the picture <span class=\"muted\">[photo: yellow plaques on both upper eyelids (xanthelasma)]</span>. The cholesterol profile (in mg/dL) provided is as follows: Total Cholesterol 300, LDL Cholesterol 200, HDL Cholesterol 60, Triglycerides 130, with other values within the normal range. Which of the following is likely to be abnormal and responsible for this cholesterol profile?",
+    q: "A 60-year-old man came to the hospital with the appearance shown in the picture. The cholesterol profile (in mg/dL) provided is as follows: Total Cholesterol 300, LDL Cholesterol 200, HDL Cholesterol 60, Triglycerides 130, with other values within the normal range. Which of the following is likely to be abnormal and responsible for this cholesterol profile?",
+    fig: CVS.fig("l-ac79xanthelasma", "Photo printed with the question", "ac7579", 24),
     o: ["Lipoprotein lipase", "Apolipoprotein A-II", "Apolipoprotein B-100", "Apolipoprotein C-II", "Apolipoprotein E"],
     a: 2,
     ex: "High LDL with normal TG plus xanthelasma means LDL is not being cleared through the LDL receptor. Apo B-100 is the ligand for the LDL receptor (Lipid slide p.21), so a defective Apo B-100 behaves like LDL receptor deficiency. LPL or Apo C-II defects would raise TG and chylomicrons instead (Lipid slide p.29). AC77 asked 'deficiency of which causes xanthoma?' and keyed Apo B-100." }
@@ -536,7 +543,8 @@ CVS.after("L-C7", [
 
 CVS.after("L-C8", [
   { id: "L42", src: "AC79", core: false,
-    q: "A person is suffering from a disease and can’t eat anything for 2 days. Explain the metabolic state of the liver in this person. <span class=\"muted\">(The original options were a table of fatty acid synthesis / ketone body synthesis / ketone body oxidation: + = active, 0 = inactive.)</span>",
+    q: "A person is suffering from a disease and can’t eat anything for 2 days. Explain the metabolic state of the liver in this person. <span class=\"muted\">(+ = active, 0 = inactive)</span>",
+    fig: CVS.fig("l-ac79fasttable", "Table of choices printed with the AC79 question", "ac7579", 27),
     o: ["FA synthesis +, KB synthesis +, KB oxidation 0", "FA synthesis 0, KB synthesis +, KB oxidation +", "FA synthesis 0, KB synthesis 0, KB oxidation +", "FA synthesis 0, KB synthesis +, KB oxidation 0", "FA synthesis +, KB synthesis 0, KB oxidation 0"],
     a: 3,
     ex: "After 2 days without food, liver fatty acid synthesis is off (glucagon/epinephrine inhibit ACC, Lipid slide p.49). The liver makes ketone bodies from β-oxidation acetyl-CoA (Lipid slide p.65) but cannot oxidize them because it lacks SCOT (Lipid slide p.64)." },
@@ -774,12 +782,14 @@ CVS.after("W-C4", [
 
 CVS.after("W-C5", [
   { id: "W26", src: "AC79", core: false,
-    q: "A neonatal baby is born with red lumps on lower back <span class=\"muted\">[photo: newborn with a sac-like swelling over the lower spine]</span>. Which vitamin may the mother lack?",
+    q: "A neonatal baby is born with red lumps on lower back. Which vitamin may the mother lack?",
+    fig: CVS.fig("w-ac79newborn", "Lower back of the newborn, cropped from the photo printed with the question", "ac7579", 62),
     o: ["Thiamine", "Niacin", "Folate", "Cobalamin", "Riboflavin"],
     a: 2,
     ex: "A swelling over the lower spine at birth is a neural tube defect (spina bifida/myelomeningocele). Folate deficiency in pregnancy causes abortion, prematurity, fetal malformation and neural tube defects (Water-soluble vit slide p.59)." },
   { id: "W27", src: "AC79", core: false,
-    q: "A patient who has been eating a lot of sushi lately comes to the doctor from general weakness and paleness of skin. She has an organism like this picture <span class=\"muted\">[photo: a long, flat, segmented worm (tapeworm)]</span> in her stool. Blood test reveals that she has macrocytic anemia. Which factors should be elevated in her blood test?",
+    q: "A patient who has been eating a lot of sushi lately comes to the doctor from general weakness and paleness of skin. She has an organism like this picture in her stool. Blood test reveals that she has macrocytic anemia. Which factors should be elevated in her blood test?",
+    fig: CVS.fig("w-ac79tapeworm", "Photo printed with the question", "ac7579", 62),
     o: ["Propionyl CoA", "Cystathionine", "Pyruvate", "Lactate", "Methylmalonic acid"],
     a: 4,
     ex: "Raw fish can carry the fish tapeworm (Diphyllobothrium latum), which uses up vitamin B12 in the gut (Water-soluble vit slides p.65, p.71). B12 deficiency blocks methylmalonyl-CoA mutase, so methylmalonic acid (MMA) rises; MMA separates B12 from folate deficiency (Water-soluble vit slide p.73)." }
@@ -849,11 +859,17 @@ CVS.after("O-C1", [
     o: ["Lipogenesis", "Glycogenesis", "Protein synthesis", "Glycogenolysis"],
     a: 3,
     ex: "Between meals, hepatic glycogenolysis (major) plus hepatic gluconeogenesis and adipose FFA release (minor) keep fuel supplied, driven by glucagon and epinephrine (Organ metab p.48). Lipogenesis, glycogenesis and protein synthesis are insulin-driven fed-state processes." },
-  { id: "O14", src: "AC78", core: false,
-    q: "A man has fasted for 4 days; still, his blood sugar level is normal. Which of the following mechanisms leads to the phenomenon?",
-    o: ["Glycogenolysis", "Gluconeogenesis", "Glycogenesis", "Ketogenesis", "Ketoacidosis"],
+  { id: "O14", src: "AC78 · AC82", core: false, keep: true,
+    q: "A 67-year-old woman fasts for 48 hours but her blood glucose level remains normal. What is the mechanism that maintains her blood glucose in the normal range?",
+    o: [
+      "Glycogenolysis",
+      "Gluconeogenesis",
+      "β-oxidation",
+      "Glycogenesis",
+      "Ketogenesis"
+    ],
     a: 1,
-    ex: "Glycogen reserves are depleted after about day 1, so by day 4 blood glucose is maintained by hepatic gluconeogenesis from lactate, alanine, glycerol and propionyl-CoA (Organ metab p.48), with renal gluconeogenesis added in later phases (Carb slide p.55). Ketogenesis spares glucose but does not make it." },
+    ex: "Glycogen reserves are depleted after about day 1, so by 48 hours blood glucose is maintained by hepatic gluconeogenesis from lactate, alanine, glycerol and propionyl-CoA (Organ metab p.48), with renal gluconeogenesis added in later phases (Carb slide p.55). Ketogenesis spares glucose but does not make it. AC78 asked the same about a man who had fasted for 4 days, with ketoacidosis among the distractors." },
   { id: "O15", src: "AC78", core: false,
     q: "In a fast strike, a protester had fasted for 2 weeks. After 2 weeks of starvation, Blood Urine Nitrogen (BUN) decreased. What was the cause of this?",
     o: ["Decrease in gluconeogenesis", "Decrease in lipolysis", "Decrease in glycolysis", "Decrease in ketogenesis", "Enhanced in glycogenolysis"],
